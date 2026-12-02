@@ -12,6 +12,7 @@
 Redesign the current dark-glassmorphism portfolio (V1) into a crisp, high-readability, light-only editorial Bento portfolio (V2) inspired by `shahjalalshohag.com`, tailored authentically to Md Jubair Hossain's actual background (React/Next.js/Node.js web engineering, cybersecurity training, and 3D creative production) rather than copying unrelated competitive programming or blog sections.
 
 At the same time, V2 resolves concrete functional, visual, and code-hygiene defects observed in V1:
+
 - **Layout collisions:** V1's fixed left `SocialLinks` bar overlaps hero headings, body copy, and section headers on `1440×900` desktop.
 - **Above-the-fold framing & initial blank frame:** V1's 7-line hero `<h1>` pushes primary CTAs below the `900px` fold, and initial `opacity: 0` animation leaves text temporarily invisible on first paint.
 - **Metric card overflow:** Featured Project Lighthouse metric labels (`LARGEST CONTENTFUL PAINT (LCP)`, `PERFORMANCE SCORE`) clip over narrow 5-column boxes.
@@ -24,6 +25,7 @@ At the same time, V2 resolves concrete functional, visual, and code-hygiene defe
 ## 2. Goals, Non-Goals, and Anti-Goals
 
 ### Goals
+
 - **Editorial Bento Visual Language:** Soft off-white canvas (`#FAFBFB`), pure white `#FFFFFF` cards with crisp `1px` borders and subtle diffused elevation shadows, deep slate-navy headings (`#0F172A`), and muted slate metadata (`#64748B`).
 - **Tailored Section Architecture:**
   `Navbar` → `Hero` → `Experience & Journey` → `Skills` → `Featured Projects` → `Education & Certifications` → `Contact & Link Grid` → `Footer` + floating bottom-right `Back to Top` button.
@@ -32,12 +34,14 @@ At the same time, V2 resolves concrete functional, visual, and code-hygiene defe
 - **Drop-In Resume Placeholder & Working Contact API:** Keep `public/.gitkeep` (and `public/resume/.gitkeep` or `/resume.pdf` convention) ready for the user's `resume.pdf` drop-in, and fix `/api/contact` (`process.env`).
 
 ### Non-Goals
+
 - No dark mode or theme toggle (strictly light-only per user decision).
 - No `/blog` or Writing archive section (explicitly excluded per user decision).
 - No fabricated sections (no competitive programming stats, IMO/ICPC badges, or talks/press).
 - No external CMS or database; all portfolio content lives in structured local modules under `src/data/`.
 
 ### Anti-Goals
+
 - No fixed side rails overlapping page content.
 - No neon blurs, dark radial glows, SVG noise overlays, or heavy scroll-hijacking libraries (`lenis`, `gsap`).
 - No `opacity: 0` initial-load traps on hero content.
@@ -73,7 +77,7 @@ At the same time, V2 resolves concrete functional, visual, and code-hygiene defe
 
 ## 4. Navigation & Page Shell
 
-- **Container Width:** Centered `max-w-[1200px]` (`px-5 sm:px-8`), giving generous outer whitespace without any fixed sidebars.
+- **Container Width:** Centered `max-w-300` (`px-5 sm:px-8`), giving generous outer whitespace without any fixed sidebars.
 - **Floating Pill Navbar (`src/components/Navbar.jsx`):**
   - Fixed top centered pill (`rounded-full`, `bg-white/85 backdrop-blur-md`, `border border-slate-200/80`, `shadow-[0_8px_30px_rgba(15,23,42,0.06)]`).
   - Left: Brand wordmark linking to `/` (scrolls to top on `/`, navigates home from `/projects*`).

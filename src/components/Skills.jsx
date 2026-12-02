@@ -15,7 +15,7 @@ export default function Skills() {
       aria-labelledby="skills-heading"
       className="py-16 sm:py-20"
     >
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+      <div className="mx-auto max-w-300 px-5 sm:px-8">
         <div className="mb-10">
           <h2
             id="skills-heading"
@@ -24,7 +24,8 @@ export default function Skills() {
             Skills
           </h2>
           <p className="mt-2 text-sm text-[#64748B] sm:text-base">
-            Core technologies and engineering practices I use to ship fast, reliable web products.
+            Core technologies and engineering practices I use to ship fast,
+            reliable web products.
           </p>
         </div>
 

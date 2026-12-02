@@ -21,7 +21,7 @@ export default function FeaturedProjects() {
       aria-labelledby="projects-heading"
       className="py-16 sm:py-20"
     >
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+      <div className="mx-auto max-w-300 px-5 sm:px-8">
         <div className="mb-10 flex flex-wrap items-end justify-between gap-4">
           <div>
             <h2

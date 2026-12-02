@@ -22,7 +22,12 @@ const primaryLinks = [
   { name: "Skills", hash: "#skills", icon: Wrench },
   { name: "Projects", hash: "#projects", icon: FolderKanban },
   { name: "Experience", hash: "#experience", icon: Briefcase },
-  { name: "Education", hash: "#education", icon: GraduationCap, hideOnTablet: true },
+  {
+    name: "Education",
+    hash: "#education",
+    icon: GraduationCap,
+    hideOnTablet: true,
+  },
   { name: "Contact", hash: "#contact", icon: Mail },
 ];
 
@@ -83,7 +88,7 @@ export default function Navbar() {
 
   return (
     <header ref={navRef} className="fixed inset-x-0 top-4 z-50 px-4 sm:px-6">
-      <div className="mx-auto max-w-[1200px]">
+      <div className="mx-auto max-w-300">
         <nav
           aria-label="Primary navigation"
           className="flex items-center justify-between rounded-full border border-slate-200/85 bg-white/85 px-4 py-2.5 shadow-[0_8px_30px_rgba(15,23,42,0.06)] backdrop-blur-md sm:px-6"
@@ -191,7 +196,11 @@ export default function Navbar() {
             onClick={() => setMobileOpen((prev) => !prev)}
             className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200/80 bg-white text-[#0F172A] transition-colors hover:bg-[#F3F5F8] md:hidden"
           >
-            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+            {mobileOpen ? (
+              <X className="h-4 w-4" />
+            ) : (
+              <Menu className="h-4 w-4" />
+            )}
           </button>
         </nav>
 

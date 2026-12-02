@@ -6,7 +6,7 @@ export default function Footer() {
 
   return (
     <footer className="border-t border-slate-200/80 bg-white/85 backdrop-blur-sm">
-      <div className="mx-auto flex max-w-[1200px] flex-col gap-4 px-5 py-8 text-sm text-[#64748B] sm:flex-row sm:items-center sm:justify-between sm:px-8">
+      <div className="mx-auto flex max-w-300 flex-col gap-4 px-5 py-8 text-sm text-[#64748B] sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <div>
           <p className="font-medium text-[#0F172A]">
             © {year} {profile.name} ({profile.handle})

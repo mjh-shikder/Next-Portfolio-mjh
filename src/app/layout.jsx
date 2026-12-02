@@ -74,7 +74,7 @@ export default function RootLayout({ children }) {
       <body
         className={`${geistSans.variable} ${geistMono.variable} ${hurricane.variable} antialiased min-h-screen bg-[#FAFBFB] text-[#0F172A]`}
       >
-        <div className="flex min-h-screen flex-col bg-[#FAFBFB] bg-[radial-gradient(rgba(15,23,42,0.085)_1px,transparent_1px)] bg-[length:24px_24px] text-[#0F172A]">
+        <div className="flex min-h-screen flex-col bg-[#FAFBFB] bg-[radial-gradient(rgba(15,23,42,0.085)_1px,transparent_1px)] bg-size-[24px_24px] text-[#0F172A]">
           <Navbar />
           <main className="flex-1">{children}</main>
           <Footer />

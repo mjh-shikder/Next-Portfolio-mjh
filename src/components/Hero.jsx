@@ -12,7 +12,12 @@ import { profile } from "@/data/profile";
 
 function XIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4" aria-hidden="true">
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className="h-4 w-4"
+      aria-hidden="true"
+    >
       <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
     </svg>
   );
@@ -20,7 +25,12 @@ function XIcon() {
 
 function FiverrIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4" aria-hidden="true">
+    <svg
+      viewBox="0 0 24 24"
+      fill="currentColor"
+      className="h-4 w-4"
+      aria-hidden="true"
+    >
       <path d="M22.25 0H1.75C.78 0 0 .78 0 1.75v20.5C0 23.22.78 24 1.75 24h20.5c.97 0 1.75-.78 1.75-1.75V1.75C24 .78 23.22 0 22.25 0zM19.14 16.59h-2.18v-5.26c0-1.63-1.09-2.03-1.84-2.03-.7 0-1.57.43-1.57 2.03v5.26h-2.18v-5.26c0-1.63-1.09-2.03-1.84-2.03-.73 0-1.57.43-1.57 2.03v5.26H5.78V7.54h2.18v1.36c.64-.93 1.83-1.63 3.19-1.63 2.15 0 3.32 1.43 3.32 3.65v5.67h2.18v-5.67c0-2.22 1.17-3.65 3.33-3.65 1.36 0 2.54.7 3.19 1.63V7.54h2.14v9.05z" />
     </svg>
   );
@@ -28,11 +38,23 @@ function FiverrIcon() {
 
 const heroSocialButtons = [
   { name: "GitHub", href: "https://github.com/mjh-shikder", icon: Github },
-  { name: "LinkedIn", href: "https://www.linkedin.com/in/mjh-shikder/", icon: Linkedin },
+  {
+    name: "LinkedIn",
+    href: "https://www.linkedin.com/in/mjh-shikder/",
+    icon: Linkedin,
+  },
   { name: "Email", href: `mailto:${profile.email}`, icon: Mail },
   { name: "X", href: "https://x.com/mjh_shikder", icon: XIcon },
-  { name: "Facebook", href: "https://www.facebook.com/mjhshikder/", icon: Facebook },
-  { name: "Fiverr", href: "https://www.fiverr.com/mjh_shikder", icon: FiverrIcon },
+  {
+    name: "Facebook",
+    href: "https://www.facebook.com/mjhshikder/",
+    icon: Facebook,
+  },
+  {
+    name: "Fiverr",
+    href: "https://www.fiverr.com/mjh_shikder",
+    icon: FiverrIcon,
+  },
 ];
 
 export default function Hero({ hasResume = false }) {
@@ -42,7 +64,7 @@ export default function Hero({ hasResume = false }) {
       aria-labelledby="hero-heading"
       className="pt-28 pb-16 sm:pt-36 sm:pb-20"
     >
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+      <div className="mx-auto max-w-300 px-5 sm:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
             <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-xs font-medium text-emerald-700">
@@ -63,9 +85,13 @@ export default function Hero({ hasResume = false }) {
                   React &amp; Next.js Developer
                 </strong>{" "}
                 building fast, scalable web applications with{" "}
-                <strong className="font-semibold text-[#0F172A]">Node.js</strong>{" "}
+                <strong className="font-semibold text-[#0F172A]">
+                  Node.js
+                </strong>{" "}
                 and{" "}
-                <strong className="font-semibold text-[#0F172A]">PostgreSQL</strong>{" "}
+                <strong className="font-semibold text-[#0F172A]">
+                  PostgreSQL
+                </strong>{" "}
                 | Delivered{" "}
                 <strong className="font-semibold text-[#0F172A]">
                   20+ production apps
@@ -142,8 +168,8 @@ export default function Hero({ hasResume = false }) {
           </div>
 
           <div className="flex justify-center lg:col-span-5 lg:justify-end">
-            <div className="bento-card w-full max-w-[340px] rounded-2xl border border-slate-200/80 bg-white p-2 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.14)]">
-              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#F3F5F8]">
+            <div className="bento-card w-full max-w-85 rounded-2xl border border-slate-200/80 bg-white p-2 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.14)]">
+              <div className="relative aspect-4/5 w-full overflow-hidden rounded-xl bg-[#F3F5F8]">
                 <Image
                   src={profile.photo}
                   alt={`Portrait of ${profile.name}`}

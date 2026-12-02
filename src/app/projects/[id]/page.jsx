@@ -93,7 +93,7 @@ export default async function ProjectDetails({ params }) {
         </header>
 
         {project.image ? (
-          <div className="bento-card relative mt-10 aspect-[16/9] overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs">
+          <div className="bento-card relative mt-10 aspect-video overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs">
             <Image
               src={project.image}
               alt={project.title}

@@ -46,7 +46,7 @@ export default function ProjectsPage() {
 
   return (
     <div className="pt-28 pb-20 sm:pt-32 sm:pb-24">
-      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+      <div className="mx-auto max-w-300 px-5 sm:px-8">
         <Link
           href="/#projects"
           className="inline-flex items-center gap-2 text-sm font-medium text-[#475569] transition-colors hover:text-[#0F172A]"
@@ -143,7 +143,7 @@ export default function ProjectsPage() {
                   className="bento-card flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs"
                 >
                   {project.image ? (
-                    <div className="relative mb-4 aspect-[16/10] overflow-hidden rounded-xl border border-slate-200/80 bg-[#F3F5F8]">
+                    <div className="relative mb-4 aspect-16/10 overflow-hidden rounded-xl border border-slate-200/80 bg-[#F3F5F8]">
                       <Image
                         src={project.image}
                         alt={project.title}
