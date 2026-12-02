@@ -1,328 +1,263 @@
 "use client";
 
-import { useState, useMemo } from "react";
+import { useMemo, useState } from "react";
+import Image from "next/image";
 import Link from "next/link";
-import { motion, AnimatePresence } from "framer-motion";
 import {
-  ArrowUpRight,
-  Github,
-  ExternalLink,
   ArrowLeft,
-  Layers,
+  ArrowUpRight,
   ChevronLeft,
   ChevronRight,
+  FolderKanban,
+  Github,
 } from "lucide-react";
-import { demoProjects } from "@/data/projects";
-import Image from "next/image";
+import { profile } from "@/data/profile";
+import { getAllProjectTags, projects } from "@/data/projects";
 
-const PER_PAGE = 4;
-
-const glows = [
-  "from-cyan-300/40 via-sky-300/20 to-violet-300/35",
-  "from-violet-300/35 via-cyan-300/20 to-sky-300/30",
-  "from-sky-300/40 via-cyan-300/20 to-indigo-300/30",
-  "from-indigo-300/35 via-violet-300/20 to-cyan-300/30",
-  "from-cyan-300/30 via-violet-300/25 to-sky-300/35",
-  "from-violet-300/40 via-sky-300/20 to-cyan-300/30",
-];
-
-const cardVariants = {
-  hidden: { opacity: 0, y: 24 },
-  show: (i) => ({
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.5, delay: i * 0.07, ease: [0.22, 1, 0.36, 1] },
-  }),
-  exit: { opacity: 0, y: 10, transition: { duration: 0.2 } },
-};
-
-const headerVariants = {
-  hidden: { opacity: 0, y: 18 },
-  show: { opacity: 1, y: 0, transition: { duration: 0.7, ease: [0.22, 1, 0.36, 1] } },
-};
-
-const allTags = ["All", ...Array.from(new Set(demoProjects.flatMap((p) => p.tech)))];
+const PER_PAGE = 6;
 
 export default function ProjectsPage() {
   const [activeTag, setActiveTag] = useState("All");
   const [page, setPage] = useState(1);
 
-  const filtered = useMemo(
-    () =>
-      activeTag === "All"
-        ? demoProjects
-        : demoProjects.filter((p) => p.tech.includes(activeTag)),
-    [activeTag]
-  );
+  const allTags = useMemo(() => getAllProjectTags(), []);
+
+  const filtered = useMemo(() => {
+    if (activeTag === "All") return projects;
+    return projects.filter(
+      (p) => Array.isArray(p?.tech) && p.tech.includes(activeTag)
+    );
+  }, [activeTag]);
 
   const totalPages = Math.max(1, Math.ceil(filtered.length / PER_PAGE));
   const paginated = filtered.slice((page - 1) * PER_PAGE, page * PER_PAGE);
 
   function handleTagChange(tag) {
     setActiveTag(tag);
-    setPage(1); // always reset to first page on filter change
+    setPage(1);
   }
 
   function handlePageChange(next) {
     setPage(next);
-    // scroll grid back into view smoothly
-    document.getElementById("projects-grid")?.scrollIntoView({ behavior: "smooth", block: "start" });
+    document
+      .getElementById("projects-grid")
+      ?.scrollIntoView({ behavior: "smooth", block: "start" });
   }
 
- 
-
   return (
-    <div className="relative min-h-screen overflow-hidden">
-      {/* Ambient background */}
-      <div className="pointer-events-none fixed inset-0 -z-10 bg-[radial-gradient(circle_at_12%_15%,rgba(34,211,238,0.09),transparent_38%),radial-gradient(circle_at_82%_78%,rgba(167,139,250,0.11),transparent_40%)]" />
-      <div className="pointer-events-none fixed -left-24 top-32 -z-10 h-80 w-80 rounded-full bg-cyan-400/8 blur-[140px]" />
-      <div className="pointer-events-none fixed -right-24 bottom-20 -z-10 h-80 w-80 rounded-full bg-violet-400/8 blur-[140px]" />
-
-      <div className="mx-auto w-full max-w-7xl px-6 py-24 sm:px-8 sm:py-28">
-        {/* Back link */}
-        <motion.div
-          initial={{ opacity: 0, x: -12 }}
-          animate={{ opacity: 1, x: 0 }}
-          transition={{ duration: 0.5, ease: "easeOut" }}
+    <div className="pt-28 pb-20 sm:pt-32 sm:pb-24">
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+        <Link
+          href="/#projects"
+          className="inline-flex items-center gap-2 text-sm font-medium text-[#475569] transition-colors hover:text-[#0F172A]"
         >
-          <Link
-            href="/#projects"
-            className="group inline-flex items-center gap-2 text-sm text-text-secondary transition-colors duration-200 hover:text-cyan-300"
-          >
-            <ArrowLeft className="h-4 w-4 transition-transform duration-200 group-hover:-translate-x-1" />
-            Back to Portfolio
-          </Link>
-        </motion.div>
+          <ArrowLeft className="h-4 w-4" />
+          <span>Back to Portfolio</span>
+        </Link>
 
-        {/* Header */}
-        <motion.div
-          initial="hidden"
-          animate="show"
-          variants={headerVariants}
-          className="mt-10 mb-12"
-        >
-          <div className="flex items-center gap-3 mb-4">
-            <span className="inline-flex items-center justify-center rounded-xl border border-cyan-300/30 bg-cyan-300/10 p-2.5">
-              <Layers className="h-5 w-5 text-cyan-300" />
-            </span>
-            <p className="text-sm uppercase tracking-[0.2em] text-cyan-200/90">Full Catalogue</p>
-          </div>
-
-          <h1 className="max-w-3xl text-4xl font-semibold tracking-[-0.02em] text-text-primary sm:text-5xl md:text-6xl">
-            All <span className="text-gradient">Projects</span>
+        <div className="mt-6 mb-10">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#64748B]">
+            Archive
+          </p>
+          <h1 className="mt-2 text-3xl font-bold tracking-[-0.03em] text-[#0F172A] sm:text-4xl">
+            All Projects
           </h1>
-          <p className="mt-5 max-w-2xl text-base leading-relaxed text-text-secondary sm:text-lg">
-            Every project I&apos;ve shipped — from e-commerce platforms and security dashboards to 3D
-            experiences and mobile apps. Filter by technology to find what interests you.
+          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#64748B] sm:text-base">
+            Production web applications, tools, and case studies built with React, Next.js, and Node.js.
           </p>
-        </motion.div>
+        </div>
 
-        {/* Tag filter */}
-        <motion.div
-          initial={{ opacity: 0, y: 10 }}
-          animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.5, delay: 0.15 }}
-          className="mb-6 flex flex-wrap gap-2"
-        >
-          {allTags.map((tag) => (
-            <button
-              key={tag}
-              onClick={() => handleTagChange(tag)}
-              className={`rounded-full border px-4 py-1.5 text-xs font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/80 ${
-                activeTag === tag
-                  ? "border-cyan-300/50 bg-cyan-300/15 text-cyan-200 shadow-[0_0_14px_rgba(34,211,238,0.15)]"
-                  : "border-border-subtle bg-card-background text-text-secondary hover:border-cyan-300/35 hover:text-cyan-200"
-              }`}
-            >
-              {tag}
-            </button>
-          ))}
-        </motion.div>
+        {projects.length === 0 ? (
+          <div className="bento-card rounded-2xl border border-slate-200/80 bg-white p-8 shadow-xs sm:p-10">
+            <div className="flex flex-col items-start justify-between gap-6 sm:flex-row sm:items-center">
+              <div className="max-w-xl">
+                <span className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200/80 bg-[#F3F5F8] text-[#0F172A]">
+                  <FolderKanban className="h-5 w-5" />
+                </span>
+                <h2 className="mt-4 text-lg font-semibold text-[#0F172A]">
+                  No projects published yet
+                </h2>
+                <p className="mt-1.5 text-sm leading-relaxed text-[#475569]">
+                  Legacy projects were cleared for V2. New production projects added to{" "}
+                  <code className="rounded bg-[#F3F5F8] px-1.5 py-0.5 font-mono text-xs text-[#0F172A]">
+                    src/data/projects.js
+                  </code>{" "}
+                  will appear here automatically with tag filters and case studies.
+                </p>
+              </div>
 
-        {/* Count + page info */}
-        <motion.div
-          key={`${filtered.length}-${page}`}
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          className="mb-8 flex items-center justify-between"
-        >
-          <p className="text-xs uppercase tracking-widest text-muted-text">
-            {filtered.length} project{filtered.length !== 1 ? "s" : ""}
-          </p>
-          {totalPages > 1 && (
-            <p className="text-xs text-muted-text">
-              Page <span className="text-text-secondary font-medium">{page}</span> of{" "}
-              <span className="text-text-secondary font-medium">{totalPages}</span>
-            </p>
-          )}
-        </motion.div>
-
-        {/* Project grid — 2 cols on sm, 2 cols on xl (4 per page) */}
-        <div id="projects-grid" className="scroll-mt-8">
-          <div className="grid gap-6 sm:grid-cols-2">
-            <AnimatePresence mode="popLayout">
-              {paginated.map((project, i) => {
-                const glow = glows[Number(project.id) % glows.length];
-                return (
-                  <motion.article
-                    key={`${project.id}-${page}`}
-                    custom={i}
-                    variants={cardVariants}
-                    initial="hidden"
-                    animate="show"
-                    exit="exit"
-                    layout
-                    whileHover={{ y: -5 }}
-                    transition={{ duration: 0.22, ease: "easeInOut" }}
-                    className="group flex flex-col rounded-3xl border border-border-subtle bg-card-background backdrop-blur-sm overflow-hidden"
-                  >
-                    {/* Top gradient bar */}
-                    <div
-                      className={`h-[2px] w-full bg-linear-to-r ${glow} opacity-70`}
-                    />
-
-                    {/* Preview area */}
-                    <div
-                      className={`relative overflow-hidden bg-linear-to-br ${glow} p-px mx-5 mt-5 rounded-2xl`}
+              <a
+                href={profile.githubUrl}
+                target="_blank"
+                rel="noreferrer"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-200/90 bg-white px-4 py-2.5 text-sm font-medium text-[#0F172A] transition-colors hover:border-slate-300 hover:bg-[#F3F5F8]"
+              >
+                <Github className="h-4 w-4" />
+                <span>View GitHub</span>
+                <ArrowUpRight className="h-3.5 w-3.5 text-[#64748B]" />
+              </a>
+            </div>
+          </div>
+        ) : (
+          <>
+            {allTags.length > 1 ? (
+              <div className="mb-6 flex flex-wrap gap-2">
+                {allTags.map((tag) => {
+                  const active = activeTag === tag;
+                  return (
+                    <button
+                      key={tag}
+                      type="button"
+                      onClick={() => handleTagChange(tag)}
+                      className={`rounded-full border px-3.5 py-1.5 text-xs font-medium transition-colors ${
+                        active
+                          ? "border-[#0F172A] bg-[#0F172A] text-white"
+                          : "border-slate-200/90 bg-white text-[#475569] hover:border-slate-300 hover:text-[#0F172A]"
+                      }`}
                     >
-                      <div className="relative rounded-[15px] bg-background-secondary overflow-hidden">
-                        <div className="pointer-events-none absolute -top-12 left-1/2 h-24 w-24 -translate-x-1/2 rounded-full bg-cyan-300/15 blur-3xl" />
-                        <div className="flex h-36 items-center justify-center">
-                          <span className="text-4xl font-bold tracking-tight text-gradient select-none">
-                            {/* {project.title.split(" ").map((w) => w[0]).join("").slice(0, 3)} */}
-                            <Image src={project.image} alt={project.title} fill className="object-cover object-top transition-transform duration-500 ease-out hover:object-bottom" />
-                          
-                          </span>
-                        </div>
-                      </div>
+                      {tag}
+                    </button>
+                  );
+                })}
+              </div>
+            ) : null}
+
+            <div className="mb-6 flex items-center justify-between text-xs text-[#64748B]">
+              <span>
+                {filtered.length} project{filtered.length !== 1 ? "s" : ""}
+              </span>
+              {totalPages > 1 ? (
+                <span>
+                  Page {page} of {totalPages}
+                </span>
+              ) : null}
+            </div>
+
+            <div
+              id="projects-grid"
+              className="grid gap-6 scroll-mt-24 md:grid-cols-2 lg:grid-cols-3"
+            >
+              {paginated.map((project) => (
+                <article
+                  key={project.id}
+                  className="bento-card flex flex-col overflow-hidden rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs"
+                >
+                  {project.image ? (
+                    <div className="relative mb-4 aspect-[16/10] overflow-hidden rounded-xl border border-slate-200/80 bg-[#F3F5F8]">
+                      <Image
+                        src={project.image}
+                        alt={project.title}
+                        fill
+                        sizes="(max-width: 768px) 100vw, (max-width: 1200px) 50vw, 33vw"
+                        className="object-cover object-top"
+                      />
                     </div>
+                  ) : null}
 
-                    {/* Card body */}
-                    <div className="flex flex-1 flex-col p-5 pt-4">
-                      <h2 className="text-lg font-semibold tracking-[-0.02em] text-text-primary leading-snug">
-                        {project.title}
-                      </h2>
-                      <p className="mt-2 text-sm leading-relaxed text-text-secondary line-clamp-2 flex-1">
-                        {project.shortDesc}
-                      </p>
+                  {project.eyebrow ? (
+                    <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#64748B]">
+                      {project.eyebrow}
+                    </p>
+                  ) : null}
 
-                      {/* Tech pills */}
-                      <div className="mt-4 flex flex-wrap gap-1.5">
-                        {project.tech.map((tag) => (
-                          <span
-                            key={tag}
-                            className="rounded-full border border-border-subtle bg-background-secondary/60 px-2.5 py-0.5 text-[11px] font-medium text-muted-text"
-                          >
-                            {tag}
-                          </span>
-                        ))}
-                      </div>
+                  <h2 className="mt-1.5 text-lg font-semibold leading-snug text-[#0F172A]">
+                    {project.title}
+                  </h2>
 
-                      {/* Actions */}
-                      <div className="mt-5 flex items-center gap-2 border-t border-border-subtle pt-4">
-                        {/* Live Demo — big full-width button */}
+                  {project.shortDesc ? (
+                    <p className="mt-2 line-clamp-3 text-sm leading-relaxed text-[#475569]">
+                      {project.shortDesc}
+                    </p>
+                  ) : null}
+
+                  {Array.isArray(project.tech) && project.tech.length > 0 ? (
+                    <p className="mt-4 text-xs font-medium text-[#64748B]">
+                      {project.tech.join(" · ")}
+                    </p>
+                  ) : null}
+
+                  <div className="mt-auto pt-4">
+                    <div className="mb-3 h-px bg-slate-100" />
+                    <div className="flex flex-wrap items-center gap-4 text-xs font-medium">
+                      {project.liveLink ? (
                         <a
                           href={project.liveLink}
                           target="_blank"
                           rel="noreferrer"
-                          aria-label={`Live demo for ${project.title}`}
-                          className="group/btn inline-flex flex-1 items-center justify-center gap-1.5 rounded-xl border border-cyan-300/35 bg-cyan-300/8 px-3 py-2 text-xs font-medium text-cyan-100 transition-all duration-200 hover:bg-cyan-300/14 hover:shadow-[0_0_18px_rgba(34,211,238,0.15)] focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/80"
+                          className="inline-flex items-center gap-1 text-[#2563EB] hover:underline"
                         >
-                          Live Demo
-                          <ExternalLink className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
+                          <span>Live Demo</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" />
                         </a>
+                      ) : null}
 
-                        {/* Case Study — small icon button */}
-                        <Link
-                          href={`/projects/${project.id}`}
-                          aria-label={`Case study for ${project.title}`}
-                          className="group/btn inline-flex items-center justify-center gap-1.5 rounded-xl border border-border-subtle bg-card-background px-3 py-2 text-xs font-medium text-text-secondary transition-colors duration-200 hover:border-cyan-300/40 hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/80"
-                        >
-                          Case Study
-                          <ArrowUpRight className="h-3.5 w-3.5 transition-transform duration-200 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5" />
-                        </Link>
-
-                        {/* GitHub — small icon button */}
+                      {project.githubLink ? (
                         <a
                           href={project.githubLink}
                           target="_blank"
                           rel="noreferrer"
-                          aria-label={`GitHub repo for ${project.title}`}
-                          className="inline-flex items-center justify-center rounded-xl border border-border-subtle bg-card-background p-2 text-text-secondary transition-colors duration-200 hover:border-cyan-300/40 hover:text-cyan-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/80"
+                          className="inline-flex items-center gap-1 text-[#475569] hover:text-[#0F172A]"
                         >
-                          <Github className="h-4 w-4" />
+                          <span>Code</span>
+                          <ArrowUpRight className="h-3.5 w-3.5" />
                         </a>
-                      </div>
+                      ) : null}
+
+                      <Link
+                        href={`/projects/${project.id}`}
+                        className="ml-auto inline-flex items-center gap-1 text-[#0F172A] hover:text-[#2563EB]"
+                      >
+                        <span>Case Study</span>
+                        <ArrowUpRight className="h-3.5 w-3.5" />
+                      </Link>
                     </div>
-                  </motion.article>
-                );
-              })}
-            </AnimatePresence>
-          </div>
+                  </div>
+                </article>
+              ))}
+            </div>
 
-          {/* Empty state */}
-          {filtered.length === 0 && (
-            <motion.div
-              initial={{ opacity: 0 }}
-              animate={{ opacity: 1 }}
-              className="mt-16 text-center text-text-secondary"
-            >
-              <p className="text-lg font-medium">No projects match that filter.</p>
-              <button
-                onClick={() => handleTagChange("All")}
-                className="mt-4 text-sm text-cyan-300 underline underline-offset-4"
-              >
-                Clear filter
-              </button>
-            </motion.div>
-          )}
-        </div>
+            {totalPages > 1 ? (
+              <div className="mt-10 flex items-center justify-center gap-2">
+                <button
+                  type="button"
+                  onClick={() => handlePageChange(page - 1)}
+                  disabled={page === 1}
+                  aria-label="Previous page"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#475569] transition-colors hover:border-slate-300 hover:text-[#0F172A] disabled:pointer-events-none disabled:opacity-40"
+                >
+                  <ChevronLeft className="h-4 w-4" />
+                </button>
 
-        {/* Pagination controls */}
-        {totalPages > 1 && (
-          <motion.div
-            initial={{ opacity: 0, y: 10 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.4, delay: 0.3 }}
-            className="mt-12 flex items-center justify-center gap-2"
-          >
-            {/* Prev */}
-            <button
-              onClick={() => handlePageChange(page - 1)}
-              disabled={page === 1}
-              aria-label="Previous page"
-              className="inline-flex items-center justify-center rounded-xl border border-border-subtle bg-card-background p-2.5 text-text-secondary transition-all duration-200 hover:border-cyan-300/40 hover:text-cyan-300 disabled:pointer-events-none disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/80"
-            >
-              <ChevronLeft className="h-4 w-4" />
-            </button>
+                {Array.from({ length: totalPages }, (_, idx) => idx + 1).map(
+                  (num) => (
+                    <button
+                      key={num}
+                      type="button"
+                      onClick={() => handlePageChange(num)}
+                      aria-current={num === page ? "page" : undefined}
+                      className={`h-9 w-9 rounded-xl border text-xs font-medium transition-colors ${
+                        num === page
+                          ? "border-[#0F172A] bg-[#0F172A] text-white"
+                          : "border-slate-200 bg-white text-[#475569] hover:border-slate-300 hover:text-[#0F172A]"
+                      }`}
+                    >
+                      {num}
+                    </button>
+                  )
+                )}
 
-            {/* Page numbers */}
-            {Array.from({ length: totalPages }, (_, idx) => idx + 1).map((num) => (
-              <button
-                key={num}
-                onClick={() => handlePageChange(num)}
-                aria-label={`Go to page ${num}`}
-                aria-current={num === page ? "page" : undefined}
-                className={`h-9 w-9 rounded-xl border text-sm font-medium transition-all duration-200 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/80 ${
-                  num === page
-                    ? "border-cyan-300/50 bg-cyan-300/15 text-cyan-200 shadow-[0_0_14px_rgba(34,211,238,0.18)]"
-                    : "border-border-subtle bg-card-background text-text-secondary hover:border-cyan-300/35 hover:text-cyan-200"
-                }`}
-              >
-                {num}
-              </button>
-            ))}
-
-            {/* Next */}
-            <button
-              onClick={() => handlePageChange(page + 1)}
-              disabled={page === totalPages}
-              aria-label="Next page"
-              className="inline-flex items-center justify-center rounded-xl border border-border-subtle bg-card-background p-2.5 text-text-secondary transition-all duration-200 hover:border-cyan-300/40 hover:text-cyan-300 disabled:pointer-events-none disabled:opacity-30 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/80"
-            >
-              <ChevronRight className="h-4 w-4" />
-            </button>
-          </motion.div>
+                <button
+                  type="button"
+                  onClick={() => handlePageChange(page + 1)}
+                  disabled={page === totalPages}
+                  aria-label="Next page"
+                  className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-slate-200 bg-white text-[#475569] transition-colors hover:border-slate-300 hover:text-[#0F172A] disabled:pointer-events-none disabled:opacity-40"
+                >
+                  <ChevronRight className="h-4 w-4" />
+                </button>
+              </div>
+            ) : null}
+          </>
         )}
       </div>
     </div>

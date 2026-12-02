@@ -1,199 +1,161 @@
-"use client";
-
 import Image from "next/image";
-import { Download, FolderOpen, Sparkles } from "lucide-react";
-import { motion } from "framer-motion";
+import Link from "next/link";
+import {
+  ArrowRight,
+  Download,
+  Facebook,
+  Github,
+  Linkedin,
+  Mail,
+} from "lucide-react";
+import { profile } from "@/data/profile";
 
-const revealContainer = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: { staggerChildren: 0.12, delayChildren: 0.15 },
-  },
-};
+function XIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4" aria-hidden="true">
+      <path d="M18.244 2.25h3.308l-7.227 8.26 8.502 11.24H16.17l-5.214-6.817L4.99 21.75H1.68l7.73-8.835L1.254 2.25H8.08l4.713 6.231zm-1.161 17.52h1.833L7.084 4.126H5.117z" />
+    </svg>
+  );
+}
 
-const revealItem = {
-  hidden: { opacity: 0, y: 22 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.75, ease: [0.22, 1, 0.36, 1] },
-  },
-};
+function FiverrIcon() {
+  return (
+    <svg viewBox="0 0 24 24" fill="currentColor" className="h-4 w-4" aria-hidden="true">
+      <path d="M22.25 0H1.75C.78 0 0 .78 0 1.75v20.5C0 23.22.78 24 1.75 24h20.5c.97 0 1.75-.78 1.75-1.75V1.75C24 .78 23.22 0 22.25 0zM19.14 16.59h-2.18v-5.26c0-1.63-1.09-2.03-1.84-2.03-.7 0-1.57.43-1.57 2.03v5.26h-2.18v-5.26c0-1.63-1.09-2.03-1.84-2.03-.73 0-1.57.43-1.57 2.03v5.26H5.78V7.54h2.18v1.36c.64-.93 1.83-1.63 3.19-1.63 2.15 0 3.32 1.43 3.32 3.65v5.67h2.18v-5.67c0-2.22 1.17-3.65 3.33-3.65 1.36 0 2.54.7 3.19 1.63V7.54h2.14v9.05z" />
+    </svg>
+  );
+}
 
-const techBadges = ["React", "Next.js", "Node.js", "PostgreSQL"];
+const heroSocialButtons = [
+  { name: "GitHub", href: "https://github.com/mjh-shikder", icon: Github },
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/mjh-shikder/", icon: Linkedin },
+  { name: "Email", href: `mailto:${profile.email}`, icon: Mail },
+  { name: "X", href: "https://x.com/mjh_shikder", icon: XIcon },
+  { name: "Facebook", href: "https://www.facebook.com/mjhshikder/", icon: Facebook },
+  { name: "Fiverr", href: "https://www.fiverr.com/mjh_shikder", icon: FiverrIcon },
+];
 
-export default function Hero() {
+export default function Hero({ hasResume = false }) {
   return (
     <section
       id="home"
       aria-labelledby="hero-heading"
-      className="relative isolate overflow-hidden bg-background-primary pt-28 pb-14 sm:pt-32 sm:pb-20"
+      className="pt-28 pb-16 sm:pt-36 sm:pb-20"
     >
-      <div className="pointer-events-none absolute inset-0 -z-20 bg-background-primary" />
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_12%_18%,rgba(6,182,212,0.18),transparent_34%),radial-gradient(circle_at_80%_20%,rgba(168,85,247,0.2),transparent_35%),radial-gradient(circle_at_52%_80%,rgba(99,102,241,0.16),transparent_40%)]" />
-      <div className="pointer-events-none absolute -left-20 top-16 -z-10 h-72 w-72 rounded-full bg-cyan-400/20 blur-[110px]" />
-      <div className="pointer-events-none absolute -right-16 top-24 -z-10 h-72 w-72 rounded-full bg-violet-500/20 blur-[115px]" />
-      <div
-        className="pointer-events-none absolute inset-0 -z-10 opacity-[0.06]"
-        style={{
-          backgroundImage:
-            "url(\"data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='180' height='180' filter='url(%23n)' opacity='0.8'/%3E%3C/svg%3E\")",
-        }}
-      />
-
-      <div className="mx-auto w-full max-w-7xl px-6 sm:px-8">
-        <motion.div
-          variants={revealContainer}
-          initial="hidden"
-          animate="show"
-          className="grid items-center gap-14 lg:grid-cols-12"
-        >
+      <div className="mx-auto max-w-[1200px] px-5 sm:px-8">
+        <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <motion.div variants={revealItem} className="mb-5 inline-flex">
-              <span className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-card-background px-4 py-1.5 text-xs font-medium uppercase tracking-[0.18em] text-accent-primary">
-                <Sparkles className="h-3.5 w-3.5" />
-                Available for freelance collaborations
-              </span>
-            </motion.div>
-
-            <motion.h1
-              id="hero-heading"
-              variants={revealItem}
-              className="max-w-3xl text-balance text-[2.4rem] font-semibold leading-[1.04] tracking-[-0.03em] text-text-primary sm:text-6xl lg:text-7xl"
-            >
-              <span className="block text-text-primary">Md Jubair Hossain</span>
-              <span className="mt-2 block bg-gradient-to-r from-cyan-400 via-sky-500 to-violet-800 bg-clip-text text-transparent">
-                React & Next.js Developer
-              </span>
-              <span className="mt-2 block text-text-secondary">
-                Building High Performance Web Applications
-              </span>
-            </motion.h1>
-
-            <motion.p
-              variants={revealItem}
-              className="mt-7 max-w-2xl text-pretty text-base leading-relaxed text-text-secondary sm:text-lg"
-            >
-              I architect fast, scalable products that convert business goals into
-              measurable outcomes, from clean user journeys to resilient backend
-              systems designed for growth and long-term maintainability.
-            </motion.p>
-
-            <motion.div
-              variants={revealItem}
-              className="mt-8 flex flex-wrap gap-3 text-sm text-text-secondary"
-            >
-              <span className="rounded-full border border-border-subtle bg-card-background px-4 py-2">
-                Built 20+ production apps
-              </span>
-              <span className="rounded-full border border-border-subtle bg-card-background px-4 py-2">
-                Optimized performance up to 40%
-              </span>
-              <span className="rounded-full border border-border-subtle bg-card-background px-4 py-2">
-                Focused on scalable architecture
-              </span>
-            </motion.div>
-
-            <motion.div variants={revealItem} className="mt-9 flex flex-wrap gap-4">
-              <motion.a
-                href="#projects"
-                aria-label="View Projects"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                transition={{ duration: 0.25, ease: "easeInOut" }}
-                className="group relative inline-flex items-center gap-2 overflow-hidden rounded-xl border border-border-subtle bg-card-background px-6 py-3.5 text-sm font-medium text-text-primary outline-none transition-all duration-300 focus-visible:ring-2 focus-visible:ring-accent-primary/70"
-              >
-                <span className="pointer-events-none absolute inset-0 bg-gradient-to-r from-cyan-400/0 via-cyan-300/20 to-violet-300/0 opacity-0 transition-opacity duration-300 group-hover:opacity-100" />
-                <FolderOpen className="relative h-4 w-4" />
-                <span className="relative">View Projects</span>
-              </motion.a>
-
-              <motion.a
-                href="/resume.pdf"
-                aria-label="Download Resume"
-                whileHover={{ scale: 1.02 }}
-                whileTap={{ scale: 0.98 }}
-                transition={{ duration: 0.25, ease: "easeInOut" }}
-                className="group relative inline-flex items-center gap-2 rounded-xl border border-accent-primary/45 bg-gradient-to-r from-cyan-400/18 to-violet-400/16 px-6 py-3.5 text-sm font-medium text-accent-primary shadow-[0_0_0_rgba(6,182,212,0)] outline-none transition-all duration-300 hover:shadow-[0_0_30px_var(--accent-glow)] focus-visible:ring-2 focus-visible:ring-accent-primary/70"
-                download
-              >
-                <span className="pointer-events-none absolute -inset-[1px] rounded-xl border border-transparent bg-[linear-gradient(120deg,rgba(34,211,238,0.55),rgba(167,139,250,0.5),rgba(34,211,238,0.55))] opacity-0 blur-[0.5px] transition-opacity duration-300 group-hover:opacity-100" />
-                <Download className="relative h-4 w-4" />
-                <span className="relative">Download Resume</span>
-              </motion.a>
-            </motion.div>
-          </div>
-
-          <motion.div variants={revealItem} className="lg:col-span-5 lg:pl-6">
-            <motion.div
-              animate={{ y: [0, -10, 0] }}
-              transition={{ duration: 5.8, repeat: Number.POSITIVE_INFINITY, ease: "easeInOut" }}
-              className="relative ml-auto w-full max-w-md"
-            >
-              <div className="pointer-events-none absolute -inset-6 rounded-[2rem] bg-gradient-to-br from-cyan-400/25 via-sky-300/10 to-violet-400/25 blur-2xl" />
-              <div className="relative overflow-hidden rounded-[1.9rem] border border-border-subtle bg-card-background p-2 shadow-[0_28px_80px_-34px_rgba(0,0,0,0.45)]">
-                <div className="relative aspect-[4/5] overflow-hidden rounded-[1.5rem]">
-                  <Image
-                    src="/photo.png"
-                    alt="Portrait of Md Jubair Hossain"
-                    fill
-                    className="object-cover object-center"
-                    priority
-                    sizes="(max-width: 1024px) 90vw, 430px"
-                  />
-                  <div className="pointer-events-none absolute inset-0 bg-gradient-to-t from-background-secondary/80 via-transparent to-transparent" />
-                </div>
-                <div className="absolute bottom-5 left-5 right-5 rounded-xl border border-border-subtle bg-card-background/85 p-4 backdrop-blur">
-                  <p className="text-[11px] uppercase tracking-[0.16em] text-cyan-200/90">
-                    Product-ready engineering
-                  </p>
-                  <p className="mt-1 text-sm text-text-secondary">
-                    Architecture-first builds with measurable velocity and quality.
-                  </p>
-                </div>
-              </div>
-            </motion.div>
-          </motion.div>
-        </motion.div>
-
-        <motion.div
-          initial={{ opacity: 0, y: 16 }}
-          whileInView={{ opacity: 1, y: 0 }}
-          viewport={{ once: true, amount: 0.35 }}
-          transition={{ duration: 0.65, ease: [0.22, 1, 0.36, 1], delay: 0.1 }}
-          className="mt-14 rounded-2xl border border-border-subtle bg-card-background p-5 backdrop-blur-sm sm:p-6"
-        >
-          <div className="flex flex-wrap items-center gap-3">
-            <span className="text-xs uppercase tracking-[0.16em] text-muted-text">
-              Core stack
+            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-xs font-medium text-emerald-700">
+              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+              {profile.availability}
             </span>
-            {techBadges.map((tech) => (
-              <span
-                key={tech}
-                className="rounded-full border border-border-subtle bg-card-background px-3 py-1.5 text-xs font-medium text-text-secondary"
-              >
-                {tech}
-              </span>
-            ))}
-          </div>
-          <div className="mt-5 grid gap-4 text-sm text-text-secondary sm:grid-cols-3">
-            <div className="rounded-xl border border-border-subtle bg-card-background p-4">
-              <p className="text-[11px] uppercase tracking-[0.14em] text-muted-text">Delivery</p>
-              <p className="mt-1 text-lg font-semibold text-text-primary">20+ Apps</p>
-            </div>
-            <div className="rounded-xl border border-border-subtle bg-card-background p-4">
-              <p className="text-[11px] uppercase tracking-[0.14em] text-muted-text">
-                Performance Impact
+
+            <h1
+              id="hero-heading"
+              className="mt-5 text-[2.2rem] font-bold leading-[1.1] tracking-[-0.03em] text-[#0F172A] sm:text-5xl lg:text-[3.35rem]"
+            >
+              Hi, I&apos;m {profile.name}
+            </h1>
+
+            <div className="mt-5 max-w-2xl space-y-3.5 text-[15.5px] leading-relaxed text-[#475569] sm:text-[17px]">
+              <p>
+                <strong className="font-semibold text-[#0F172A]">
+                  React &amp; Next.js Developer
+                </strong>{" "}
+                building fast, scalable web applications with{" "}
+                <strong className="font-semibold text-[#0F172A]">Node.js</strong>{" "}
+                and{" "}
+                <strong className="font-semibold text-[#0F172A]">PostgreSQL</strong>{" "}
+                | Delivered{" "}
+                <strong className="font-semibold text-[#0F172A]">
+                  20+ production apps
+                </strong>{" "}
+                with up to{" "}
+                <strong className="font-semibold text-[#0F172A]">
+                  40% performance gains
+                </strong>
+                .
               </p>
-              <p className="mt-1 text-lg font-semibold text-text-primary">Up to 40% gain</p>
+
+              <div className="h-px w-16 bg-slate-200" />
+
+              <p className="text-[14.5px] sm:text-[15.5px]">
+                Former{" "}
+                <strong className="font-semibold text-[#0F172A]">
+                  3D &amp; Creative Specialist
+                </strong>{" "}
+                (350+ Fiverr projects · 4.9★) ·{" "}
+                <strong className="font-semibold text-[#0F172A]">
+                  Cybersecurity &amp; Web Penetration Testing
+                </strong>{" "}
+                background.
+              </p>
             </div>
-            <div className="rounded-xl border border-border-subtle bg-card-background p-4">
-              <p className="text-[11px] uppercase tracking-[0.14em] text-muted-text">Focus</p>
-              <p className="mt-1 text-lg font-semibold text-text-primary">Scalable architecture</p>
+
+            <div className="mt-7 flex flex-wrap items-center gap-2.5">
+              {heroSocialButtons.map((item) => {
+                const Icon = item.icon;
+                const isEmail = item.href.startsWith("mailto:");
+                return (
+                  <a
+                    key={item.name}
+                    href={item.href}
+                    target={isEmail ? undefined : "_blank"}
+                    rel={isEmail ? undefined : "noreferrer"}
+                    aria-label={item.name}
+                    title={item.name}
+                    className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-slate-200/90 bg-white text-[#475569] shadow-[0_2px_8px_rgba(15,23,42,0.04)] transition-all hover:-translate-y-0.5 hover:border-slate-300 hover:text-[#0F172A]"
+                  >
+                    <Icon className="h-4 w-4" />
+                  </a>
+                );
+              })}
+            </div>
+
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Link
+                href="/#projects"
+                className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-slate-800"
+              >
+                <span>View Projects</span>
+                <ArrowRight className="h-4 w-4" />
+              </Link>
+
+              <Link
+                href="/#contact"
+                className="inline-flex items-center gap-2 rounded-xl border border-slate-200/90 bg-white px-5 py-2.5 text-sm font-medium text-[#0F172A] shadow-[0_2px_8px_rgba(15,23,42,0.04)] transition-colors hover:border-slate-300 hover:bg-[#F3F5F8]"
+              >
+                <span>Contact Me</span>
+              </Link>
+
+              {hasResume ? (
+                <a
+                  href="/resume.pdf"
+                  download
+                  className="inline-flex items-center gap-2 rounded-xl border border-slate-200/90 bg-white px-5 py-2.5 text-sm font-medium text-[#475569] shadow-[0_2px_8px_rgba(15,23,42,0.04)] transition-colors hover:border-slate-300 hover:text-[#0F172A]"
+                >
+                  <Download className="h-4 w-4" />
+                  <span>Resume</span>
+                </a>
+              ) : null}
             </div>
           </div>
-        </motion.div>
+
+          <div className="flex justify-center lg:col-span-5 lg:justify-end">
+            <div className="bento-card w-full max-w-[340px] rounded-2xl border border-slate-200/80 bg-white p-2 shadow-[0_20px_50px_-15px_rgba(15,23,42,0.14)]">
+              <div className="relative aspect-[4/5] w-full overflow-hidden rounded-xl bg-[#F3F5F8]">
+                <Image
+                  src={profile.photo}
+                  alt={`Portrait of ${profile.name}`}
+                  fill
+                  priority
+                  sizes="(max-width: 640px) 90vw, 340px"
+                  className="object-cover object-top"
+                />
+              </div>
+            </div>
+          </div>
+        </div>
       </div>
     </section>
   );

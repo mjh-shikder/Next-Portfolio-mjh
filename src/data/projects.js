@@ -1,122 +1,55 @@
-export const demoProjects = [
-    {
-        id: "1",
-        title: "Red Hope Blood Donation Platform",
-        tech: ["React", "React-Router", "Axios", "Tailwind CSS", "Firebase", "Node API"],
-        shortDesc: "A blood donation platform that connects blood donors with those in need of blood.",
-        description: "This project is a blood donation platform that connects blood donors with those in need of blood. It is a full-stack application that allows users to register as blood donors or request blood. It also has a feature that allows users to search for blood donors based on their blood group and location.",
-        image: "/images/redhope.png",
-        liveLink: "https://dulcet-biscotti-7b5c0b.netlify.app/",
-        githubLink: "https://github.com/mjh-shikder/A-11-Red-Hope-Front-end",
-        challenges: "The main challenge was to create a user-friendly interface that could be used by people of all ages. I also had to make sure that the website was responsive and could be used on different devices. Additionally, I had to make sure that the website was secure and that the data was protected.",
-        futurePlans: "Want to add more features like user authentication, blood bank integration, and a mobile app."
-    },
-    {
-        id: "2",
-        title: "Paw Mart A Community Driven Platform for Pet Lovers",
-        tech: ["React", "React-Router", "Axios", "Tailwind CSS", "Firebase"],
-        shortDesc: "A community driven platform for pet lovers.",
-        description: "This project is a community driven platform for pet lovers. It is a full-stack application that allows users to register as pet lovers or request pet products and services. It also has a feature that allows users to search for pet products and services based on their location.",
-        image: "/images/pawmart.png",
-        liveLink: "https://mjhpawmart.netlify.app/",
-        githubLink: "https://github.com/mjh-shikder/A-10-PawMart-Web-App-Clint",
-        challenges: "The main challenge was to create a user-friendly interface that could be used by people of all ages. I also had to make sure that the website was responsive and could be used on different devices. Additionally, I had to make sure that the website was secure and that the data was protected.",
-        futurePlans: "Want to add more features like user authentication, pet bank integration, and a mobile app."
-    },
-    {
-        id: "3",
-        title: "Toy Kingdom",
-        tech: ["React", "React-Router", "Firebase", "Node API", "Tailwind CSS"],
-        shortDesc: "A community driven platform for toy lovers.",
-        description: "This project is a community driven platform for toy lovers. It is a full-stack application that allows users to register as toy lovers or request toy products and services. It also has a feature that allows users to search for toy products and services based on their location.",
-        image: "/images/toykingdom.png",
-        liveLink: "https://mjhtoykingdom.netlify.app/",
-        githubLink: "https://github.com/mjh-shikder/A-09-Toy-Kingdom-Web-App",
-        challenges: "The main challenge was to create a user-friendly interface that could be used by people of all ages. I also had to make sure that the website was responsive and could be used on different devices. Additionally, I had to make sure that the website was secure and that the data was protected.",
-        futurePlans: "Want to add more features like user authentication, toy bank integration, and a mobile app."
-    },
-    {
-        id: "4",
-        title: "MJH.io Apps Store",
-        tech: ["React", "React-Router", "Tailwind CSS", "Daisy UI", "React Icons", "ReactToastify"],
-        shortDesc: "A Online Productive Apps Store",
-        description: "This project is a online productive apps store that allows users to download and install productive apps.",
-        image: "/images/mjhio.png",
-        liveLink: "https://mjhio.netlify.app/",
-        githubLink: "https://github.com/mjh-shikder/A-08-mjh.io_Website",
-        challenges: "Ensuring cross-browser compatibility for advanced CSS grid and flexbox patterns, down to older Safari versions.",
-        futurePlans: "Porting the entire template over to a premium WordPress theme."
-    },
-    {
-        id: "5",
-        title: "CS- Ticket System",
-        tech: ["React", "React-Router", "Tailwind CSS", "Daisy UI", "React Icons", "ReactToastify"],
-        shortDesc: "A customer support website for ordering and tracking product services",
-        description: "This project is a customer support website that allows users to order and track product services.",
-        image: "/images/customerSupport.png",
-        liveLink: "https://mjhcustomersupport.netlify.app/",
-        githubLink: "https://github.com/mjh-shikder/A-07-Customer_Support_Website",
-        challenges: "The main challenge was to create a user-friendly interface that could be used by people of all ages. I also had to make sure that the website was responsive and could be used on different devices. Additionally, I had to make sure that the website was secure and that the data was protected.",
-        futurePlans: "Want to add more features like chat support, email support, and phone support. Also planning to add a mobile app for the platform."
-    },
-    {
-        id: "6",
-        title: "Green Earth",
-        tech: ["HTML", "Tailwind CSS", "Daisy UI", "JavaScript"],
-        shortDesc: "Green Earth is a website for environmental protection and conservation.",
-        description: "Green Earth is a website for environmental protection and conservation.",
-        image: "/images/greenearth.png",
-        liveLink: "https://mjh-shikder.github.io/A-06-Green_Earth_Website/",
-        githubLink: "https://github.com/mjh-shikder/A-06-Green_Earth_Website",
-        challenges: "It was challenging to make the website responsive and ensure that it could be used on different devices.",
-        futurePlans: "Want to add more features like user authentication, toy bank integration, and a mobile app."
-    },
-    {
-        id: "7",
-        title: "Emergency Hotline Service",
-        tech: ["HTML", "Tailwind CSS", "Daisy UI", "JavaScript"],
-        shortDesc: "Emergency Hotline Service is a website for emergency services.",
-        description: "Emergency Hotline Service is a website for emergency services.",
-        image: "/images/emergencyhotline.png",
-        liveLink: "https://mjh-shikder.github.io/A-05-Emergency_Hotline_Website/",
-        githubLink: "https://github.com/mjh-shikder/A-05-Emergency_Hotline_Website",
-        challenges: "It was challenging to make the website responsive and ensure that it could be used on different devices.",
-        futurePlans: "Want to add more features like user authentication, toy bank integration, and a mobile app."
-    },
-    {
-        id: "8",
-        title: "Bsic Portfolio With HTML & CSS",
-        tech: ["HTML", "CSS"],
-        shortDesc: "A basic portfolio website made with just HTML and CSS.",
-        description: "This is a basic portfolio website made with raw HTML and CSS codes.",
-        image: "/images/basicportfolio.png",
-        liveLink: "https://mjh-shikder.github.io/portfolio/",
-        githubLink: "https://github.com/mjh-shikder/portfolio",
-        challenges: "It was challenging to make the website responsive and ensure that it could be used on different devices.",
-        futurePlans: "Want to add more features like user authentication, toy bank integration, and a mobile app."
-    },
-    {
-        id: "9",
-        title: "Legal Solution Website with HTML & CSS",
-        tech: ["HTML", "CSS"],
-        shortDesc: "A legal solution website with basic features.",
-        description: "This is a legal solution website made with raw HTML and CSS codes",
-        image: "/images/legalsolution.png",
-        liveLink: "https://mjh-shikder.github.io/Legal-solution-website/",
-        githubLink: "https://github.com/mjh-shikder/Legal-solution-website",
-        challenges: "It was challenging to make the website responsive and ensure that it could be used on different devices.",
-        futurePlans: "Want to add more features like user authentication, toy bank integration, and a mobile app."
-    },
-    {
-        id: "10",
-        title: "G3 Architects",
-        tech: ["HTML", "CSS"],
-        shortDesc: "A architecture website made with raw HTML and CSS codes",
-        description: "This is an architecture website made with raw HTML and CSS codes",
-        image: "/images/g3architects.png",
-        liveLink: "https://mjh-shikder.github.io/G3-Architects/",
-        githubLink: "https://github.com/mjh-shikder/G3-Architects",
-        challenges: "It was challenging to make the website responsive and ensure that it could be used on different devices.",
-        futurePlans: "Want to add more features like user authentication, toy bank integration, and a mobile app."
+/**
+ * Unified project catalog for both Featured Projects (/) and the /projects archive.
+ *
+ * Add your new projects directly to the `projects` array using this shape:
+ * {
+ *   id: "1",
+ *   title: "Project Name",
+ *   eyebrow: "CATEGORY · STACK",
+ *   featured: true,
+ *   tech: ["Next.js", "TypeScript", "Tailwind CSS", "PostgreSQL"],
+ *   shortDesc: "Concise 1-2 line summary shown on Bento cards.",
+ *   description: "Full project overview for the case study page.",
+ *   image: "/images/example.png",
+ *   liveLink: "https://example.com",
+ *   githubLink: "https://github.com/mjh-shikder/example",
+ *   problem: "Optional problem statement for the Read more toggle.",
+ *   solution: "Optional solution summary for the Read more toggle.",
+ *   impact: "Optional verified outcome or status.",
+ *   features: ["Feature 1", "Feature 2"],
+ *   challenges: "Optional technical challenges faced.",
+ *   futurePlans: "Optional roadmap items.",
+ *   role: "Optional role label (e.g. Full-Stack Developer)",
+ *   timeline: "Optional timeline (e.g. 3 Weeks)",
+ *   metrics: [{ label: "LCP", value: "1.1s" }],
+ * }
+ */
+
+export const projects = [];
+
+export function getFeaturedProjects(limit = 3, list = projects) {
+  if (!Array.isArray(list) || list.length === 0) return [];
+  const explicitlyFeatured = list.filter((item) => item?.featured === true);
+  const source = explicitlyFeatured.length > 0 ? explicitlyFeatured : list;
+  return source.slice(0, limit);
+}
+
+export function getAllProjectTags(list = projects) {
+  if (!Array.isArray(list) || list.length === 0) return ["All"];
+  const seen = new Set();
+  for (const project of list) {
+    if (!Array.isArray(project?.tech)) continue;
+    for (const tag of project.tech) {
+      if (typeof tag === "string" && tag.trim()) {
+        seen.add(tag.trim());
+      }
     }
-];
+  }
+  return ["All", ...Array.from(seen)];
+}
+
+export function getProjectById(id, list = projects) {
+  if (!id || !Array.isArray(list)) return null;
+  const target = String(id);
+  return list.find((item) => String(item?.id) === target) || null;
+}

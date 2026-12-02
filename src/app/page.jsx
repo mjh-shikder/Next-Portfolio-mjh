@@ -1,22 +1,24 @@
+import fs from "node:fs";
+import path from "node:path";
 import Hero from "@/components/Hero";
-import About from "@/components/About";
-import SocialLinks from "@/components/SocialLinks";
-
+import ExperienceJourney from "@/components/ExperienceJourney";
 import Skills from "@/components/Skills";
-import EducationSection from "@/components/EducationSection";
 import FeaturedProjects from "@/components/FeaturedProjects";
+import EducationSection from "@/components/EducationSection";
 import ContactSection from "@/components/ContactSection";
 
-
 export default function Home() {
+  const hasResume = fs.existsSync(
+    path.join(process.cwd(), "public", "resume.pdf")
+  );
+
   return (
     <>
-      <SocialLinks />
-      <Hero />
-      <About />
+      <Hero hasResume={hasResume} />
       <Skills />
-      <EducationSection />
       <FeaturedProjects />
+      <ExperienceJourney />
+      <EducationSection />
       <ContactSection />
     </>
   );

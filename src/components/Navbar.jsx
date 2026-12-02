@@ -1,81 +1,245 @@
 "use client";
 
-import Image from "next/image";
-import { useEffect, useState } from "react";
-import ThemeToggleButton from "@/components/theme/ThemeToggleButton";
-import { useTheme } from "@/components/theme/ThemeProvider";
+// import Image from "next/image";
+import Link from "next/link";
+import { usePathname } from "next/navigation";
+import { useEffect, useRef, useState } from "react";
+import {
+  Briefcase,
+  ChevronDown,
+  ExternalLink,
+  FolderKanban,
+  GraduationCap,
+  Layers,
+  Mail,
+  Menu,
+  Wrench,
+  X,
+} from "lucide-react";
+import { profile } from "@/data/profile";
+
+const primaryLinks = [
+  { name: "Skills", hash: "#skills", icon: Wrench },
+  { name: "Projects", hash: "#projects", icon: FolderKanban },
+  { name: "Experience", hash: "#experience", icon: Briefcase },
+  { name: "Education", hash: "#education", icon: GraduationCap, hideOnTablet: true },
+  { name: "Contact", hash: "#contact", icon: Mail },
+];
+
+const moreExternalLinks = [
+  { name: "GitHub", href: profile.githubUrl },
+  { name: "LinkedIn", href: "https://www.linkedin.com/in/mjh-shikder/" },
+];
 
 export default function Navbar() {
-  const [scrolled, setScrolled] = useState(false);
-  const { resolvedTheme } = useTheme();
+  const pathname = usePathname();
+  const [moreOpen, setMoreOpen] = useState(false);
+  const [mobileOpen, setMobileOpen] = useState(false);
+  const navRef = useRef(null);
 
   useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 50);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
+    function handlePointerDown(event) {
+      if (navRef.current && !navRef.current.contains(event.target)) {
+        setMoreOpen(false);
+        setMobileOpen(false);
+      }
+    }
+
+    function handleKeyDown(event) {
+      if (event.key === "Escape") {
+        setMoreOpen(false);
+        setMobileOpen(false);
+      }
+    }
+
+    document.addEventListener("pointerdown", handlePointerDown);
+    document.addEventListener("keydown", handleKeyDown);
+    return () => {
+      document.removeEventListener("pointerdown", handlePointerDown);
+      document.removeEventListener("keydown", handleKeyDown);
+    };
   }, []);
 
-  const navLinks = [
-    { name: "Home", href: "#home" },
-    { name: "About Me", href: "#about" },
-    { name: "Skills", href: "#skills" },
-    { name: "Experience", href: "#education" },
-    { name: "Projects", href: "#projects" },
-    { name: "Contact", href: "#contact" },
-  ];
+  function handleSectionClick(event, hash) {
+    setMoreOpen(false);
+    setMobileOpen(false);
+    if (pathname === "/") {
+      event.preventDefault();
+      const target = document.querySelector(hash);
+      if (target) {
+        target.scrollIntoView({ behavior: "smooth" });
+      }
+    }
+  }
 
-  const handleLinkClick = (event, href) => {
-    event.preventDefault();
-    const element = document.querySelector(href);
-    if (element) element.scrollIntoView({ behavior: "smooth" });
-  };
+  function handleLogoClick(event) {
+    setMoreOpen(false);
+    setMobileOpen(false);
+    if (pathname === "/") {
+      event.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
 
   return (
-    <div className={`fixed top-0 z-50 w-full transition-all duration-300 ${scrolled ? "pt-2" : "pt-8"}`}>
-      <header className="relative z-10 px-4">
-        <div className="mx-auto max-w-6xl">
-          <nav className="glass-panel flex items-center justify-between rounded-full backdrop-blur-sm saturate-150 px-6 py-3">
-            <button
-              type="button"
-              aria-label="Scroll to home"
-              className="flex cursor-pointer items-center gap-2"
-              onClick={(event) => handleLinkClick(event, "#home")}
-            >
-              <Image
-                src={resolvedTheme === "dark" ? "/logo-dark.png" : "/logo-light.png"}
-                alt="MJH logo"
-                width={44}
-                height={44}
-                priority
-              />
-            </button>
+    <header ref={navRef} className="fixed inset-x-0 top-4 z-50 px-4 sm:px-6">
+      <div className="mx-auto max-w-[1200px]">
+        <nav
+          aria-label="Primary navigation"
+          className="flex items-center justify-between rounded-full border border-slate-200/85 bg-white/85 px-4 py-2.5 shadow-[0_8px_30px_rgba(15,23,42,0.06)] backdrop-blur-md sm:px-6"
+        >
+          <Link
+            href="/"
+            onClick={handleLogoClick}
+            aria-label="Jubair — Home"
+            className="flex items-center gap-2.5 text-[#0F172A] transition-opacity hover:opacity-80"
+          >
+            {/* <Image
+              src={profile.logoLight}
+              alt={`${profile.handle} logo`}
+              width={28}
+              height={28}
+              priority
+              className="rounded-md"
+            /> */}
+            <span className="font-signature select-none text-[30px] leading-none tracking-[0.01em] sm:text-[34px]">
+              Jubair
+            </span>
+          </Link>
 
-            <ul className="hidden items-center gap-7 md:flex">
-              {navLinks.map((link) => (
-                <li key={link.name}>
-                  <a
-                    className="text-sm font-medium tracking-wide text-text-secondary transition-colors hover:text-accent-primary"
-                    href={link.href}
-                    onClick={(event) => handleLinkClick(event, link.href)}
-                  >
-                    {link.name}
-                  </a>
-                </li>
-              ))}
-            </ul>
+          <div className="hidden items-center gap-1 md:flex">
+            {primaryLinks.map((item) => {
+              const Icon = item.icon;
+              return (
+                <Link
+                  key={item.name}
+                  href={`/${item.hash}`}
+                  onClick={(event) => handleSectionClick(event, item.hash)}
+                  className={`${
+                    item.hideOnTablet ? "hidden lg:inline-flex" : "inline-flex"
+                  } items-center gap-1.5 rounded-full px-3 py-1.5 text-[13.5px] font-medium text-[#475569] transition-colors hover:bg-[#F3F5F8] hover:text-[#0F172A]`}
+                >
+                  <Icon className="h-3.5 w-3.5 text-[#64748B]" />
+                  <span>{item.name}</span>
+                </Link>
+              );
+            })}
 
-            <div className="flex items-center gap-2">
-              <ThemeToggleButton />
+            <div className="relative">
               <button
-                onClick={(event) => handleLinkClick(event, "#projects")}
-                className="rounded-full border border-accent-primary/40 bg-accent-primary/10 px-5 py-2 text-sm font-semibold text-accent-primary transition-all hover:bg-accent-primary hover:text-white focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-accent-primary/60"
+                type="button"
+                aria-expanded={moreOpen}
+                aria-haspopup="menu"
+                onClick={() => setMoreOpen((prev) => !prev)}
+                className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[13.5px] font-medium text-[#475569] transition-colors hover:bg-[#F3F5F8] hover:text-[#0F172A]"
               >
-                View Work
+                <span>More</span>
+                <ChevronDown
+                  className={`h-3.5 w-3.5 text-[#64748B] transition-transform duration-150 ${
+                    moreOpen ? "rotate-180" : ""
+                  }`}
+                />
               </button>
+
+              {moreOpen ? (
+                <div
+                  role="menu"
+                  className="absolute right-0 mt-3 w-52 rounded-2xl border border-slate-200/90 bg-white p-1.5 shadow-[0_16px_40px_rgba(15,23,42,0.1)]"
+                >
+                  <Link
+                    href="/projects"
+                    role="menuitem"
+                    onClick={() => setMoreOpen(false)}
+                    className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-[#0F172A] transition-colors hover:bg-[#F3F5F8]"
+                  >
+                    <Layers className="h-4 w-4 text-[#64748B]" />
+                    <span>All Projects</span>
+                  </Link>
+                  <Link
+                    href="/#education"
+                    role="menuitem"
+                    onClick={(event) => handleSectionClick(event, "#education")}
+                    className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-[#475569] transition-colors hover:bg-[#F3F5F8] hover:text-[#0F172A] lg:hidden"
+                  >
+                    <GraduationCap className="h-4 w-4 text-[#64748B]" />
+                    <span>Education</span>
+                  </Link>
+                  <div className="my-1 h-px bg-slate-100" />
+                  {moreExternalLinks.map((ext) => (
+                    <a
+                      key={ext.name}
+                      href={ext.href}
+                      target="_blank"
+                      rel="noreferrer"
+                      role="menuitem"
+                      onClick={() => setMoreOpen(false)}
+                      className="flex items-center justify-between rounded-xl px-3 py-2 text-sm text-[#475569] transition-colors hover:bg-[#F3F5F8] hover:text-[#0F172A]"
+                    >
+                      <span>{ext.name}</span>
+                      <ExternalLink className="h-3.5 w-3.5 text-[#64748B]" />
+                    </a>
+                  ))}
+                </div>
+              ) : null}
             </div>
-          </nav>
-        </div>
-      </header>
-    </div>
+          </div>
+
+          <button
+            type="button"
+            aria-label={mobileOpen ? "Close menu" : "Open menu"}
+            aria-expanded={mobileOpen}
+            onClick={() => setMobileOpen((prev) => !prev)}
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200/80 bg-white text-[#0F172A] transition-colors hover:bg-[#F3F5F8] md:hidden"
+          >
+            {mobileOpen ? <X className="h-4 w-4" /> : <Menu className="h-4 w-4" />}
+          </button>
+        </nav>
+
+        {mobileOpen ? (
+          <div className="mt-2.5 rounded-2xl border border-slate-200/90 bg-white/95 p-3 shadow-[0_18px_42px_rgba(15,23,42,0.12)] backdrop-blur-md md:hidden">
+            <div className="space-y-1">
+              {primaryLinks.map((item) => {
+                const Icon = item.icon;
+                return (
+                  <Link
+                    key={item.name}
+                    href={`/${item.hash}`}
+                    onClick={(event) => handleSectionClick(event, item.hash)}
+                    className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-[#475569] transition-colors hover:bg-[#F3F5F8] hover:text-[#0F172A]"
+                  >
+                    <Icon className="h-4 w-4 text-[#64748B]" />
+                    <span>{item.name}</span>
+                  </Link>
+                );
+              })}
+              <Link
+                href="/projects"
+                onClick={() => setMobileOpen(false)}
+                className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-[#0F172A] transition-colors hover:bg-[#F3F5F8]"
+              >
+                <Layers className="h-4 w-4 text-[#64748B]" />
+                <span>All Projects</span>
+              </Link>
+            </div>
+            <div className="my-2 h-px bg-slate-100" />
+            <div className="space-y-1">
+              {moreExternalLinks.map((ext) => (
+                <a
+                  key={ext.name}
+                  href={ext.href}
+                  target="_blank"
+                  rel="noreferrer"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center justify-between rounded-xl px-3 py-2 text-sm text-[#475569] transition-colors hover:bg-[#F3F5F8] hover:text-[#0F172A]"
+                >
+                  <span>{ext.name}</span>
+                  <ExternalLink className="h-3.5 w-3.5 text-[#64748B]" />
+                </a>
+              ))}
+            </div>
+          </div>
+        ) : null}
+      </div>
+    </header>
   );
 }
