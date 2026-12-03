@@ -14,7 +14,7 @@ function XIcon() {
 
 function FiverrIcon() {
   return (
-    <svg viewBox="0 0 24 24" fill="currentColor" className="h-[18px] w-[18px]" aria-hidden="true">
+    <svg viewBox="0 0 24 24" fill="currentColor" className="h-4.5 w-4.5" aria-hidden="true">
       <path d="M13.2 4.2c-2.5 0-4 1.6-4 4.3v1.7H7v2.6h2.2V20h2.9v-7.2h2.7V20h2.9v-9.8h-5.6V8.6c0-1 .5-1.6 1.5-1.6h.6V4.2h-1z" />
       <circle cx="16.25" cy="6.1" r="1.65" />
     </svg>
