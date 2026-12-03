@@ -55,7 +55,7 @@ export default async function ProjectDetails({ params }) {
               {project.tech.map((item) => (
                 <span
                   key={item}
-                  className="rounded-lg border border-slate-200/80 bg-[#F3F5F8] px-3 py-1 text-xs font-medium text-[#0F172A]"
+                  className="rounded-lg border border-[#0F172A]/10 bg-[#e7e5e0]/75 px-3 py-1 text-xs font-medium text-[#0F172A]"
                 >
                   {item}
                 </span>
@@ -70,7 +70,7 @@ export default async function ProjectDetails({ params }) {
                   href={project.liveLink}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] px-5 py-2.5 text-sm font-medium text-white transition-colors hover:bg-slate-800"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] px-5 py-2.5 text-sm font-medium text-[#f2f1ef] transition-colors hover:bg-slate-800"
                 >
                   <span>Live Demo</span>
                   <ArrowUpRight className="h-4 w-4" />
@@ -82,7 +82,7 @@ export default async function ProjectDetails({ params }) {
                   href={project.githubLink}
                   target="_blank"
                   rel="noreferrer"
-                  className="inline-flex items-center gap-2 rounded-xl border border-slate-200/90 bg-white px-5 py-2.5 text-sm font-medium text-[#0F172A] transition-colors hover:border-slate-300 hover:bg-[#F3F5F8]"
+                  className="inline-flex items-center gap-2 rounded-xl border border-[#0F172A]/12 bg-[#f2f1ef] px-5 py-2.5 text-sm font-medium text-[#0F172A] transition-colors hover:border-[#0F172A]/25 hover:bg-[#e7e5e0]/70"
                 >
                   <Github className="h-4 w-4" />
                   <span>Source Code</span>
@@ -93,7 +93,7 @@ export default async function ProjectDetails({ params }) {
         </header>
 
         {project.image ? (
-          <div className="bento-card relative mt-10 aspect-video overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs">
+          <div className="bento-card relative mt-10 aspect-video overflow-hidden rounded-2xl border border-[#0F172A]/12 bg-[#f2f1ef] shadow-xs">
             <Image
               src={project.image}
               alt={project.title}
@@ -112,7 +112,7 @@ export default async function ProjectDetails({ params }) {
             }`}
           >
             {project.description ? (
-              <section className="bento-card rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+              <section className="bento-card rounded-2xl border border-[#0F172A]/12 bg-[#f2f1ef] p-6 shadow-xs">
                 <h2 className="text-lg font-semibold text-[#0F172A]">Overview</h2>
                 <p className="mt-3 text-sm leading-relaxed text-[#475569] sm:text-base">
                   {project.description}
@@ -121,7 +121,7 @@ export default async function ProjectDetails({ params }) {
             ) : null}
 
             {project.problem || project.solution || project.impact ? (
-              <section className="bento-card rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs space-y-3 text-sm leading-relaxed text-[#475569]">
+              <section className="bento-card rounded-2xl border border-[#0F172A]/12 bg-[#f2f1ef] p-6 shadow-xs space-y-3 text-sm leading-relaxed text-[#475569]">
                 <h2 className="text-lg font-semibold text-[#0F172A]">
                   Problem &amp; Approach
                 </h2>
@@ -153,7 +153,7 @@ export default async function ProjectDetails({ params }) {
             ) : null}
 
             {Array.isArray(project.features) && project.features.length > 0 ? (
-              <section className="bento-card rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+              <section className="bento-card rounded-2xl border border-[#0F172A]/12 bg-[#f2f1ef] p-6 shadow-xs">
                 <h2 className="text-lg font-semibold text-[#0F172A]">
                   Key Features
                 </h2>
@@ -169,7 +169,7 @@ export default async function ProjectDetails({ params }) {
             ) : null}
 
             {project.challenges ? (
-              <section className="bento-card rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+              <section className="bento-card rounded-2xl border border-[#0F172A]/12 bg-[#f2f1ef] p-6 shadow-xs">
                 <h2 className="text-lg font-semibold text-[#0F172A]">
                   Challenges
                 </h2>
@@ -180,7 +180,7 @@ export default async function ProjectDetails({ params }) {
             ) : null}
 
             {project.futurePlans ? (
-              <section className="bento-card rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+              <section className="bento-card rounded-2xl border border-[#0F172A]/12 bg-[#f2f1ef] p-6 shadow-xs">
                 <h2 className="text-lg font-semibold text-[#0F172A]">
                   Next Steps
                 </h2>
@@ -192,7 +192,7 @@ export default async function ProjectDetails({ params }) {
           </div>
 
           {hasSidebar ? (
-            <aside className="bento-card h-fit space-y-5 rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+            <aside className="bento-card h-fit space-y-5 rounded-2xl border border-[#0F172A]/12 bg-[#f2f1ef] p-6 shadow-xs">
               {project.role ? (
                 <div>
                   <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#64748B]">

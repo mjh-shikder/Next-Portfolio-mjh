@@ -19,14 +19,14 @@
 
 :root {
   color-scheme: light;
-  --bg-canvas: #fafbfb;
-  --bg-surface: #ffffff;
-  --bg-subtle: #f3f5f8;
+  --bg-canvas: #f2f1ef;
+  --bg-surface: #f2f1ef;
+  --bg-subtle: #e7e5e0;
   --text-primary: #0f172a;
   --text-secondary: #475569;
   --text-muted: #64748b;
-  --border-hairline: rgba(15, 23, 42, 0.08);
-  --border-hover: rgba(15, 23, 42, 0.18);
+  --border-hairline: rgba(15, 23, 42, 0.12);
+  --border-hover: rgba(15, 23, 42, 0.24);
   --accent-link: #2563eb;
   --status-bg: #ecfdf5;
   --status-text: #047857;
@@ -39,7 +39,7 @@ html {
 
 body {
   background-color: var(--bg-canvas);
-  background-image: radial-gradient(rgba(15, 23, 42, 0.085) 1px, transparent 1px);
+  background-image: radial-gradient(rgba(15, 23, 42, 0.11) 1px, transparent 1px);
   background-size: 24px 24px;
   color: var(--text-primary);
   font-family: var(--font-geist-sans), ui-sans-serif, system-ui, sans-serif;

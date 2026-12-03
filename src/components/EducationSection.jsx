@@ -30,7 +30,7 @@ export default function EducationSection() {
           </p>
         </div>
 
-        <div className="bento-card overflow-hidden rounded-2xl border border-slate-200/80 bg-white shadow-xs divide-y divide-slate-100">
+        <div className="bento-card overflow-hidden rounded-2xl border border-[#0F172A]/12 bg-[#f2f1ef] shadow-xs divide-y divide-[#0F172A]/10">
           {educationItems.map((item, index) => {
             const isOpen = openIndex === index;
             const panelId = `coursework-panel-${index}`;
@@ -38,7 +38,7 @@ export default function EducationSection() {
               <div key={`${item.degree}-${item.year}`} className="p-6 sm:p-7">
                 <div className="flex flex-wrap items-start justify-between gap-4">
                   <div className="flex items-start gap-3.5">
-                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-slate-200/80 bg-[#F3F5F8] text-[#0F172A]">
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#0F172A]/10 bg-[#e7e5e0]/75 text-[#0F172A]">
                       <GraduationCap className="h-5 w-5" />
                     </span>
                     <div>
@@ -46,7 +46,7 @@ export default function EducationSection() {
                         <h3 className="text-base font-semibold text-[#0F172A] sm:text-lg">
                           {item.degree}
                         </h3>
-                        <span className="rounded-md border border-slate-200/80 bg-[#F3F5F8] px-2 py-0.5 text-[11px] font-semibold text-[#475569]">
+                        <span className="rounded-md border border-[#0F172A]/10 bg-[#e7e5e0]/75 px-2 py-0.5 text-[11px] font-semibold text-[#475569]">
                           {item.badge}
                         </span>
                       </div>
@@ -56,7 +56,7 @@ export default function EducationSection() {
                     </div>
                   </div>
 
-                  <span className="rounded-full border border-slate-200/80 bg-[#F3F5F8] px-3 py-1 text-xs font-medium text-[#475569]">
+                  <span className="rounded-full border border-[#0F172A]/10 bg-[#e7e5e0]/75 px-3 py-1 text-xs font-medium text-[#475569]">
                     {item.year}
                   </span>
                 </div>
@@ -89,7 +89,7 @@ export default function EducationSection() {
                       {item.coursework.map((course) => (
                         <span
                           key={course}
-                          className="rounded-lg border border-slate-200/75 bg-[#F3F5F8] px-2.5 py-1 text-xs font-medium text-[#475569]"
+                          className="rounded-lg border border-[#0F172A]/10 bg-[#e7e5e0]/75 px-2.5 py-1 text-xs font-medium text-[#475569]"
                         >
                           {course}
                         </span>
@@ -106,14 +106,14 @@ export default function EducationSection() {
           {certificationItems.map((cert) => (
             <article
               key={`${cert.title}-${cert.issuer}`}
-              className="bento-card flex flex-col justify-between rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs sm:p-6"
+              className="bento-card flex flex-col justify-between rounded-2xl border border-[#0F172A]/12 bg-[#f2f1ef] p-5 shadow-xs sm:p-6"
             >
               <div>
                 <div className="flex items-start justify-between gap-3">
                   <h3 className="text-base font-semibold text-[#0F172A]">
                     {cert.title}
                   </h3>
-                  <span className="shrink-0 rounded-full border border-slate-200/80 bg-[#F3F5F8] px-2.5 py-0.5 text-[11px] font-medium text-[#475569]">
+                  <span className="shrink-0 rounded-full border border-[#0F172A]/10 bg-[#e7e5e0]/75 px-2.5 py-0.5 text-[11px] font-medium text-[#475569]">
                     {cert.year}
                   </span>
                 </div>
@@ -135,7 +135,7 @@ export default function EducationSection() {
           ))}
         </div>
 
-        <div className="bento-card mt-6 rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs sm:p-6">
+        <div className="bento-card mt-6 rounded-2xl border border-[#0F172A]/12 bg-[#f2f1ef] p-5 shadow-xs sm:p-6">
           <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#64748B]">
             Currently Exploring
           </p>
@@ -143,7 +143,7 @@ export default function EducationSection() {
             {currentlyExploring.map((topic) => (
               <span
                 key={topic}
-                className="rounded-lg border border-slate-200/80 bg-[#F3F5F8] px-3 py-1.5 text-xs font-medium text-[#0F172A]"
+                className="rounded-lg border border-[#0F172A]/10 bg-[#e7e5e0]/75 px-3 py-1.5 text-xs font-medium text-[#0F172A]"
               >
                 {topic}
               </span>

@@ -6,7 +6,7 @@ export default function Footer() {
   const year = new Date().getFullYear();
 
   return (
-    <footer className="border-t border-slate-200/80 bg-white/85 backdrop-blur-sm">
+    <footer className="border-t border-[#0F172A]/12 bg-[#f2f1ef]/90 backdrop-blur-sm">
       <div className="mx-auto flex max-w-300 flex-col gap-4 px-5 py-8 text-sm text-[#64748B] sm:flex-row sm:items-center sm:justify-between sm:px-8">
         <div className="flex items-center gap-3.5">
           <Link href="/" aria-label={`${profile.handle} — Home`} className="shrink-0">

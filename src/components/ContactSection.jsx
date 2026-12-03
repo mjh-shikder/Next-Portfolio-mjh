@@ -92,20 +92,20 @@ export default function ContactSection() {
 
         <div className="grid gap-6 lg:grid-cols-12">
           <div className="space-y-5 lg:col-span-5">
-            <div className="bento-card rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+            <div className="bento-card rounded-2xl border border-[#0F172A]/12 bg-[#f2f1ef] p-6 shadow-xs">
               <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#64748B]">
                 Direct Email
               </p>
               <a
                 href={`mailto:${profile.email}`}
-                className="mt-2 inline-flex items-center gap-1.5 text-lg font-semibold text-[#0F172A] underline decoration-slate-300 underline-offset-4 transition-colors hover:text-[#2563EB] hover:decoration-[#2563EB]"
+                className="mt-2 inline-flex items-center gap-1.5 text-lg font-semibold text-[#0F172A] underline decoration-[#0F172A]/30 underline-offset-4 transition-colors hover:text-[#2563EB] hover:decoration-[#2563EB]"
               >
                 <span>{profile.email}</span>
                 <ArrowUpRight className="h-4 w-4" />
               </a>
             </div>
 
-            <div className="bento-card rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs">
+            <div className="bento-card rounded-2xl border border-[#0F172A]/12 bg-[#f2f1ef] p-6 shadow-xs">
               <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#64748B]">
                 Elsewhere
               </p>
@@ -116,10 +116,10 @@ export default function ContactSection() {
                     href={item.href}
                     target="_blank"
                     rel="noreferrer"
-                    className="inline-flex items-center justify-between border-b border-slate-100 pb-2 text-sm font-medium text-[#475569] transition-colors hover:border-slate-300 hover:text-[#0F172A]"
+                    className="inline-flex items-center justify-between border-b border-[#0F172A]/10 pb-2 text-sm font-medium text-[#475569] transition-colors hover:border-[#0F172A]/25 hover:text-[#0F172A]"
                   >
                     <span>{item.name}</span>
-                    <ArrowUpRight className="h-3.5 w-3.5 text-[#94A3B8]" />
+                    <ArrowUpRight className="h-3.5 w-3.5 text-[#64748B]" />
                   </a>
                 ))}
               </div>
@@ -127,7 +127,7 @@ export default function ContactSection() {
           </div>
 
           <div className="lg:col-span-7">
-            <div className="bento-card rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8">
+            <div className="bento-card rounded-2xl border border-[#0F172A]/12 bg-[#f2f1ef] p-6 shadow-xs sm:p-8">
               <form
                 onSubmit={handleSubmit}
                 noValidate
@@ -167,7 +167,7 @@ export default function ContactSection() {
                         setValues((prev) => ({ ...prev, name: e.target.value }))
                       }
                       aria-invalid={Boolean(errors.name)}
-                      className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-[#FAFBFB] px-3.5 text-sm text-[#0F172A] placeholder:text-[#94A3B8] outline-none transition-colors focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-600/15"
+                      className="mt-1.5 h-11 w-full rounded-xl border border-[#0F172A]/15 bg-[#e7e5e0] px-3.5 text-sm text-[#0F172A] placeholder:text-[#64748B] outline-none transition-colors focus:border-blue-600 focus:bg-[#f2f1ef] focus:ring-2 focus:ring-blue-600/15"
                     />
                     {errors.name ? (
                       <p className="mt-1 text-xs text-rose-600">{errors.name}</p>
@@ -194,7 +194,7 @@ export default function ContactSection() {
                         }))
                       }
                       aria-invalid={Boolean(errors.email)}
-                      className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-[#FAFBFB] px-3.5 text-sm text-[#0F172A] placeholder:text-[#94A3B8] outline-none transition-colors focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-600/15"
+                      className="mt-1.5 h-11 w-full rounded-xl border border-[#0F172A]/15 bg-[#e7e5e0] px-3.5 text-sm text-[#0F172A] placeholder:text-[#64748B] outline-none transition-colors focus:border-blue-600 focus:bg-[#f2f1ef] focus:ring-2 focus:ring-blue-600/15"
                     />
                     {errors.email ? (
                       <p className="mt-1 text-xs text-rose-600">{errors.email}</p>
@@ -220,7 +220,7 @@ export default function ContactSection() {
                       }))
                     }
                     aria-invalid={Boolean(errors.projectType)}
-                    className="mt-1.5 h-11 w-full rounded-xl border border-slate-200 bg-[#FAFBFB] px-3.5 text-sm text-[#0F172A] outline-none transition-colors focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-600/15"
+                    className="mt-1.5 h-11 w-full rounded-xl border border-[#0F172A]/15 bg-[#e7e5e0] px-3.5 text-sm text-[#0F172A] outline-none transition-colors focus:border-blue-600 focus:bg-[#f2f1ef] focus:ring-2 focus:ring-blue-600/15"
                   >
                     <option value="" disabled>
                       Select project type
@@ -258,7 +258,7 @@ export default function ContactSection() {
                       }))
                     }
                     aria-invalid={Boolean(errors.message)}
-                    className="mt-1.5 w-full rounded-xl border border-slate-200 bg-[#FAFBFB] p-3.5 text-sm text-[#0F172A] placeholder:text-[#94A3B8] outline-none transition-colors focus:border-blue-600 focus:bg-white focus:ring-2 focus:ring-blue-600/15"
+                    className="mt-1.5 w-full rounded-xl border border-[#0F172A]/15 bg-[#e7e5e0] p-3.5 text-sm text-[#0F172A] placeholder:text-[#64748B] outline-none transition-colors focus:border-blue-600 focus:bg-[#f2f1ef] focus:ring-2 focus:ring-blue-600/15"
                   />
                   {errors.message ? (
                     <p className="mt-1 text-xs text-rose-600">
@@ -270,7 +270,7 @@ export default function ContactSection() {
                 <button
                   type="submit"
                   disabled={isSending}
-                  className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] px-5 py-2.5 text-sm font-medium text-white shadow-sm transition-colors hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-70"
+                  className="inline-flex items-center gap-2 rounded-xl bg-[#0F172A] px-5 py-2.5 text-sm font-medium text-[#f2f1ef] shadow-sm transition-colors hover:bg-slate-800 disabled:cursor-not-allowed disabled:opacity-70"
                 >
                   <span>{isSending ? "Sending..." : "Send Message"}</span>
                   <Send className="h-4 w-4" />

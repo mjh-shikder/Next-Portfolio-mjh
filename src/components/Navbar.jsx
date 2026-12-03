@@ -91,7 +91,7 @@ export default function Navbar() {
       <div className="mx-auto max-w-300">
         <nav
           aria-label="Primary navigation"
-          className="flex items-center justify-between rounded-full border border-slate-200/85 bg-white/85 px-4 py-2.5 shadow-[0_8px_30px_rgba(15,23,42,0.06)] backdrop-blur-md sm:px-6"
+          className="flex items-center justify-between rounded-full border border-[#0F172A]/12 bg-[#f2f1ef]/85 px-4 py-2.5 shadow-[0_8px_30px_rgba(15,23,42,0.08)] backdrop-blur-md sm:px-6"
         >
           <Link
             href="/"
@@ -122,7 +122,7 @@ export default function Navbar() {
                   onClick={(event) => handleSectionClick(event, item.hash)}
                   className={`${
                     item.hideOnTablet ? "hidden lg:inline-flex" : "inline-flex"
-                  } items-center gap-1.5 rounded-full px-3 py-1.5 text-[13.5px] font-medium text-[#475569] transition-colors hover:bg-[#F3F5F8] hover:text-[#0F172A]`}
+                  } items-center gap-1.5 rounded-full px-3 py-1.5 text-[13.5px] font-medium text-[#475569] transition-colors hover:bg-[#e7e5e0]/70 hover:text-[#0F172A]`}
                 >
                   <Icon className="h-3.5 w-3.5 text-[#64748B]" />
                   <span>{item.name}</span>
@@ -136,7 +136,7 @@ export default function Navbar() {
                 aria-expanded={moreOpen}
                 aria-haspopup="menu"
                 onClick={() => setMoreOpen((prev) => !prev)}
-                className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[13.5px] font-medium text-[#475569] transition-colors hover:bg-[#F3F5F8] hover:text-[#0F172A]"
+                className="inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[13.5px] font-medium text-[#475569] transition-colors hover:bg-[#e7e5e0]/70 hover:text-[#0F172A]"
               >
                 <span>More</span>
                 <ChevronDown
@@ -149,13 +149,13 @@ export default function Navbar() {
               {moreOpen ? (
                 <div
                   role="menu"
-                  className="absolute right-0 mt-3 w-52 rounded-2xl border border-slate-200/90 bg-white p-1.5 shadow-[0_16px_40px_rgba(15,23,42,0.1)]"
+                  className="absolute right-0 mt-3 w-52 rounded-2xl border border-[#0F172A]/12 bg-[#f2f1ef] p-1.5 shadow-[0_16px_40px_rgba(15,23,42,0.12)]"
                 >
                   <Link
                     href="/projects"
                     role="menuitem"
                     onClick={() => setMoreOpen(false)}
-                    className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-[#0F172A] transition-colors hover:bg-[#F3F5F8]"
+                    className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-[#0F172A] transition-colors hover:bg-[#e7e5e0]/70"
                   >
                     <Layers className="h-4 w-4 text-[#64748B]" />
                     <span>All Projects</span>
@@ -164,12 +164,12 @@ export default function Navbar() {
                     href="/#education"
                     role="menuitem"
                     onClick={(event) => handleSectionClick(event, "#education")}
-                    className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-[#475569] transition-colors hover:bg-[#F3F5F8] hover:text-[#0F172A] lg:hidden"
+                    className="flex items-center gap-2.5 rounded-xl px-3 py-2 text-sm font-medium text-[#475569] transition-colors hover:bg-[#e7e5e0]/70 hover:text-[#0F172A] lg:hidden"
                   >
                     <GraduationCap className="h-4 w-4 text-[#64748B]" />
                     <span>Education</span>
                   </Link>
-                  <div className="my-1 h-px bg-slate-100" />
+                  <div className="my-1 h-px bg-[#0F172A]/10" />
                   {moreExternalLinks.map((ext) => (
                     <a
                       key={ext.name}
@@ -178,7 +178,7 @@ export default function Navbar() {
                       rel="noreferrer"
                       role="menuitem"
                       onClick={() => setMoreOpen(false)}
-                      className="flex items-center justify-between rounded-xl px-3 py-2 text-sm text-[#475569] transition-colors hover:bg-[#F3F5F8] hover:text-[#0F172A]"
+                      className="flex items-center justify-between rounded-xl px-3 py-2 text-sm text-[#475569] transition-colors hover:bg-[#e7e5e0]/70 hover:text-[#0F172A]"
                     >
                       <span>{ext.name}</span>
                       <ExternalLink className="h-3.5 w-3.5 text-[#64748B]" />
@@ -194,7 +194,7 @@ export default function Navbar() {
             aria-label={mobileOpen ? "Close menu" : "Open menu"}
             aria-expanded={mobileOpen}
             onClick={() => setMobileOpen((prev) => !prev)}
-            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-slate-200/80 bg-white text-[#0F172A] transition-colors hover:bg-[#F3F5F8] md:hidden"
+            className="inline-flex h-9 w-9 items-center justify-center rounded-full border border-[#0F172A]/12 bg-[#f2f1ef] text-[#0F172A] transition-colors hover:bg-[#e7e5e0]/70 md:hidden"
           >
             {mobileOpen ? (
               <X className="h-4 w-4" />
@@ -205,7 +205,7 @@ export default function Navbar() {
         </nav>
 
         {mobileOpen ? (
-          <div className="mt-2.5 rounded-2xl border border-slate-200/90 bg-white/95 p-3 shadow-[0_18px_42px_rgba(15,23,42,0.12)] backdrop-blur-md md:hidden">
+          <div className="mt-2.5 rounded-2xl border border-[#0F172A]/12 bg-[#f2f1ef]/95 p-3 shadow-[0_18px_42px_rgba(15,23,42,0.14)] backdrop-blur-md md:hidden">
             <div className="space-y-1">
               {primaryLinks.map((item) => {
                 const Icon = item.icon;
@@ -214,7 +214,7 @@ export default function Navbar() {
                     key={item.name}
                     href={`/${item.hash}`}
                     onClick={(event) => handleSectionClick(event, item.hash)}
-                    className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-[#475569] transition-colors hover:bg-[#F3F5F8] hover:text-[#0F172A]"
+                    className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-[#475569] transition-colors hover:bg-[#e7e5e0]/70 hover:text-[#0F172A]"
                   >
                     <Icon className="h-4 w-4 text-[#64748B]" />
                     <span>{item.name}</span>
@@ -224,13 +224,13 @@ export default function Navbar() {
               <Link
                 href="/projects"
                 onClick={() => setMobileOpen(false)}
-                className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-[#0F172A] transition-colors hover:bg-[#F3F5F8]"
+                className="flex items-center gap-3 rounded-xl px-3 py-2.5 text-sm font-medium text-[#0F172A] transition-colors hover:bg-[#e7e5e0]/70"
               >
                 <Layers className="h-4 w-4 text-[#64748B]" />
                 <span>All Projects</span>
               </Link>
             </div>
-            <div className="my-2 h-px bg-slate-100" />
+            <div className="my-2 h-px bg-[#0F172A]/10" />
             <div className="space-y-1">
               {moreExternalLinks.map((ext) => (
                 <a
@@ -239,7 +239,7 @@ export default function Navbar() {
                   target="_blank"
                   rel="noreferrer"
                   onClick={() => setMobileOpen(false)}
-                  className="flex items-center justify-between rounded-xl px-3 py-2 text-sm text-[#475569] transition-colors hover:bg-[#F3F5F8] hover:text-[#0F172A]"
+                  className="flex items-center justify-between rounded-xl px-3 py-2 text-sm text-[#475569] transition-colors hover:bg-[#e7e5e0]/70 hover:text-[#0F172A]"
                 >
                   <span>{ext.name}</span>
                   <ExternalLink className="h-3.5 w-3.5 text-[#64748B]" />

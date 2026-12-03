@@ -33,19 +33,19 @@ export default function ExperienceJourney() {
             return (
               <article
                 key={item.id}
-                className="bento-card rounded-2xl border border-slate-200/80 bg-white p-6 shadow-xs sm:p-8"
+                className="bento-card rounded-2xl border border-[#0F172A]/12 bg-[#f2f1ef] p-6 shadow-xs sm:p-8"
               >
                 <div className="grid gap-6 lg:grid-cols-12">
-                  <div className="lg:col-span-4 lg:border-r lg:border-slate-100 lg:pr-6">
+                  <div className="lg:col-span-4 lg:border-r lg:border-[#0F172A]/10 lg:pr-6">
                     <div className="flex items-start gap-3.5">
-                      <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-slate-200/80 bg-[#F3F5F8] text-[#0F172A]">
+                      <span className="inline-flex h-11 w-11 shrink-0 items-center justify-center rounded-xl border border-[#0F172A]/10 bg-[#e7e5e0]/75 text-[#0F172A]">
                         <Icon className="h-5 w-5" />
                       </span>
                       <div>
                         <h3 className="text-base font-semibold text-[#0F172A]">
                           {item.organization}
                         </h3>
-                        <span className="mt-1 inline-block rounded-md bg-[#F3F5F8] px-2 py-0.5 text-[11px] font-medium text-[#475569]">
+                        <span className="mt-1 inline-block rounded-md bg-[#e7e5e0]/75 px-2 py-0.5 text-[11px] font-medium text-[#475569]">
                           {item.badge}
                         </span>
                       </div>
@@ -72,7 +72,7 @@ export default function ExperienceJourney() {
                         {item.period}
                       </span>
                     </div>
-                    <p className="mt-1 inline-block rounded-lg bg-[#F3F5F8] px-2.5 py-1 text-xs font-medium text-[#475569]">
+                    <p className="mt-1 inline-block rounded-lg bg-[#e7e5e0]/75 px-2.5 py-1 text-xs font-medium text-[#475569]">
                       {item.subtitle}
                     </p>
 
@@ -100,7 +100,7 @@ export default function ExperienceJourney() {
           {deliveryStats.map((stat) => (
             <div
               key={stat.label}
-              className="bento-card rounded-2xl border border-slate-200/80 bg-white px-5 py-4 shadow-xs"
+              className="bento-card rounded-2xl border border-[#0F172A]/12 bg-[#f2f1ef] px-5 py-4 shadow-xs"
             >
               <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#64748B]">
                 {stat.label}
