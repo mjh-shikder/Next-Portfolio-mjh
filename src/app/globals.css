@@ -19,18 +19,18 @@
 
 :root {
   color-scheme: light;
-  --bg-canvas: #f2f1ef;
+  --bg-canvas: #f7f5f2;
   --bg-surface: #f2f1ef;
-  --bg-subtle: #e7e5e0;
-  --text-primary: #0f172a;
-  --text-secondary: #475569;
-  --text-muted: #64748b;
-  --border-hairline: rgba(15, 23, 42, 0.12);
-  --border-hover: rgba(15, 23, 42, 0.24);
-  --accent-link: #2563eb;
-  --status-bg: #ecfdf5;
-  --status-text: #047857;
-  --status-border: #a7f3d0;
+  --bg-subtle: #e9e3da;
+  --text-primary: #2d241f;
+  --text-secondary: #5a4e44;
+  --text-muted: #8a7d72;
+  --border-hairline: rgba(45, 36, 31, 0.14);
+  --border-hover: rgba(45, 36, 31, 0.28);
+  --accent-link: #22d3ee;
+  --status-bg: #f0fdf4;
+  --status-text: #14532d;
+  --status-border: #bbf7d0;
 }
 
 html {

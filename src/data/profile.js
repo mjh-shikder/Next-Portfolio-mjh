@@ -5,7 +5,7 @@ export const profile = {
   availability: "Available for freelance & full-time roles",
   email: "mjh.dev.bd@gmail.com",
   githubUrl: "https://github.com/mjh-shikder",
-  photo: "/photo.png",
+  photo: "/photo-2.2.jpg",
   logoLight: "/logo-light.png",
   tagline: "Design with emotion. Build with logic. Ship with purpose.",
 };
