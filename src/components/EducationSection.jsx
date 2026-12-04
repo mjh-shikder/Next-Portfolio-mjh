@@ -1,277 +1,116 @@
-"use client";
-
-import { useState } from "react";
-import { AnimatePresence, motion } from "framer-motion";
+import { BadgeCheck, GraduationCap } from "lucide-react";
 import {
-  BadgeCheck,
-  BookOpenCheck,
-  ChevronDown,
-  ExternalLink,
-  GraduationCap,
-  Medal,
-} from "lucide-react";
-
-const educationItems = [
-  {
-    degree: "BSS, Social Work",
-    institution: "National University Bangladesh, Abu Dharr Ghifari College",
-    year: "Ongoing",
-    specialization: "Building strong social research foundations with analytical thinking.",
-    honors: "Academic consistency while parallelly delivering production software projects.",
-    coursework: ["Social Research Methods", "Community Development", "Public Policy Basics"],
-  },
-  {
-    degree: "HSC, Humanities",
-    institution: "Govt Shaheed Suhrawardy College",
-    year: "2023",
-    specialization: "Dhaka Board",
-    honors: "Intermediate and Secondary Education Boards Bangladesh Examination",
-    coursework: ["Social Work", "Economics", "Logic", "Civics"],
-  },
-  {
-    degree: "SSC, Commerce",
-    institution: "Jurain Govt High School",
-    year: "2021",
-    specialization: "Dhaka Board",
-    honors: "Secondary School Certificate Examination",
-    coursework: ["Business Studies", "Accounting", "Finance", "Entrepreneurship"],
-  }
-
-];
-
-const certifications = [
-  {
-    title: "Next Level Web Development",
-    issuer: "Programming Hero",
-    year: "Ongoing",
-    verified: true,
-    link: "",
-    focus: "Advanced full-stack engineering, AI-Driven Software Engineering, system design, and production-grade architecture.",
-  },
-  {
-    title: "Complete Web Development",
-    issuer: "Programming Hero",
-    year: "2026",
-    verified: true,
-    link: "",
-    focus: "Full-stack web engineering with modern React ecosystem practices.",
-  },
-  {
-    title: "Web Penetration Testing Course",
-    issuer: "Cyber Bangla Academy",
-    year: "2025",
-    verified: true,
-    link: "",
-    focus: "Hands-on vulnerability analysis and secure web application hardening.",
-  },
-  {
-    title: "Ethical Hacking Course",
-    issuer: "Creative IT Institute, Bangladesh",
-    year: "2025",
-    verified: true,
-    link: "",
-    focus: "Security fundamentals, threat modeling, and defensive engineering workflows.",
-  }
-];
-
-const currentlyExploring = [
-  "AI-assisted development",
-  "Advanced system design",
-  "Performance optimization",
-  "Scalable backend architecture",
-];
-
-const containerMotion = {
-  hidden: { opacity: 0 },
-  show: {
-    opacity: 1,
-    transition: { staggerChildren: 0.09, delayChildren: 0.08 },
-  },
-};
-
-const itemMotion = {
-  hidden: { opacity: 0, y: 18 },
-  show: {
-    opacity: 1,
-    y: 0,
-    transition: { duration: 0.65, ease: [0.22, 1, 0.36, 1] },
-  },
-};
+  certificationItems,
+  currentlyExploring,
+  educationItems,
+} from "@/data/profile";
 
 export default function EducationSection() {
-  const [expandedItem, setExpandedItem] = useState(null);
-
   return (
     <section
       id="education"
       aria-labelledby="education-heading"
-      className="relative overflow-hidden py-20 sm:py-24"
+      className="py-16 sm:py-20"
     >
-      <div className="pointer-events-none absolute inset-0 -z-10 bg-[radial-gradient(circle_at_15%_20%,rgba(34,211,238,0.12),transparent_34%),radial-gradient(circle_at_80%_78%,rgba(167,139,250,0.12),transparent_36%)]" />
-      <div className="pointer-events-none absolute -left-20 top-14 -z-10 h-72 w-72 rounded-full bg-cyan-400/10 blur-[120px]" />
-      <div className="pointer-events-none absolute -right-16 bottom-6 -z-10 h-72 w-72 rounded-full bg-violet-500/10 blur-[120px]" />
-
-      <motion.div
-        variants={containerMotion}
-        initial="hidden"
-        whileInView="show"
-        viewport={{ once: true, amount: 0.2 }}
-        className="mx-auto w-full max-w-7xl px-6 sm:px-8"
-      >
-        <motion.div variants={itemMotion} className="mb-12">
-          <p className="text-sm uppercase tracking-[0.2em] text-cyan-200/90">
-            Education & Certifications
+      <div className="mx-auto max-w-300 px-5 sm:px-8">
+        <div className="mb-10">
+          <h2
+            id="education-heading"
+            className="text-2xl font-bold tracking-[-0.025em] text-[#0F172A] sm:text-3xl"
+          >
+            Education &amp; Certifications
+          </h2>
+          <p className="mt-2 text-sm text-[#64748B] sm:text-base">
+            Academic foundation paired with focused web engineering and security training.
           </p>
-          <div className="mt-3 flex flex-wrap items-end justify-between gap-5">
-            <h2
-              id="education-heading"
-              className="max-w-4xl text-3xl font-semibold tracking-[-0.02em] text-text-primary sm:text-5xl"
-            >
-              Foundation driven learning with real world, production focused outcomes.
-            </h2>
-            <span className="inline-flex items-center gap-2 rounded-full border border-cyan-300/35 bg-cyan-300/10 px-4 py-2 text-xs font-medium uppercase tracking-[0.14em] text-cyan-100">
-              <Medal className="h-3.5 w-3.5" />
-              Continuous learning mindset
-            </span>
-          </div>
-          <p className="mt-4 text-sm text-text-secondary sm:text-base">
-            Committed to continuous learning and evolving with modern technologies.
-          </p>
-        </motion.div>
+        </div>
 
-        <div className="grid gap-6 lg:grid-cols-12">
-          <motion.div variants={itemMotion} className="space-y-5 lg:col-span-7">
-            <h3 className="text-xs uppercase tracking-[0.16em] text-muted-text">Academic Foundation</h3>
-            {educationItems.map((item, index) => {
-              const isOpen = expandedItem === index;
-              const detailsId = `coursework-${index}`;
-              return (
-                <article
-                  key={`${item.degree}-${item.year}`}
-                  className="rounded-[1.45rem] bg-linear-to-br from-cyan-300/30 via-violet-300/20 to-transparent p-px"
-                >
-                  <motion.div
-                    whileHover={{ y: -3 }}
-                    transition={{ duration: 0.25, ease: "easeInOut" }}
-                    className="rounded-[1.4rem] border border-border-subtle bg-card-background p-6 backdrop-blur sm:p-7"
-                  >
-                    <div className="flex flex-wrap items-start justify-between gap-4">
-                      <div>
-                        <p className="inline-flex items-center gap-2 rounded-full border border-border-subtle bg-card-background px-3 py-1 text-[11px] uppercase tracking-[0.14em] text-text-secondary">
-                          <GraduationCap className="h-3.5 w-3.5 text-cyan-200" />
-                          Education
-                        </p>
-                        <h4 className="mt-3 text-xl font-semibold text-text-primary sm:text-2xl">{item.degree}</h4>
-                        <p className="mt-1 text-sm text-cyan-200/90">{item.institution}</p>
+        <div className="bento-card overflow-hidden rounded-2xl border border-[#0F172A]/12 bg-[#f2f1ef] shadow-xs divide-y divide-[#0F172A]/10">
+          {educationItems.map((item) => {
+            return (
+              <div key={`${item.degree}-${item.year}`} className="p-6 sm:p-7">
+                <div className="flex flex-wrap items-start justify-between gap-4">
+                  <div className="flex items-start gap-3.5">
+                    <span className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-xl border border-[#0F172A]/10 bg-[#e7e5e0]/75 text-[#0F172A]">
+                      <GraduationCap className="h-5 w-5" />
+                    </span>
+                    <div>
+                      <div className="flex flex-wrap items-center gap-2">
+                        <h3 className="text-base font-semibold text-[#0F172A] sm:text-lg">
+                          {item.degree}
+                        </h3>
+                        <span className="rounded-md border border-[#0F172A]/10 bg-[#e7e5e0]/75 px-2 py-0.5 text-[11px] font-semibold text-[#475569]">
+                          {item.badge}
+                        </span>
                       </div>
-                      <span className="rounded-full border border-border-subtle bg-card-background px-3.5 py-1.5 text-xs font-medium uppercase tracking-[0.14em] text-text-secondary">
-                        {item.year}
-                      </span>
+                      <p className="mt-0.5 text-sm text-[#475569]">
+                        {item.institution}
+                      </p>
                     </div>
+                  </div>
 
-                    <p className="mt-4 text-sm leading-relaxed text-text-secondary">{item.specialization}</p>
-                    <p className="mt-3 rounded-lg border border-emerald-300/20 bg-emerald-300/10 px-3 py-2 text-sm text-emerald-100">
-                      {item.honors}
-                    </p>
-
-                    <div className="mt-5">
-                      <button
-                        type="button"
-                        aria-expanded={isOpen}
-                        aria-controls={detailsId}
-                        className="inline-flex items-center gap-2 rounded-lg border border-border-subtle px-3.5 py-2 text-sm text-text-primary transition-colors duration-300 hover:border-cyan-300/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/80"
-                        onClick={() => setExpandedItem(isOpen ? null : index)}
-                      >
-                        <BookOpenCheck className="h-4 w-4 text-cyan-200" />
-                        Key coursework
-                        <motion.span animate={{ rotate: isOpen ? 180 : 0 }} transition={{ duration: 0.24 }}>
-                          <ChevronDown className="h-4 w-4" />
-                        </motion.span>
-                      </button>
-
-                      <AnimatePresence initial={false}>
-                        {isOpen ? (
-                          <motion.div
-                            id={detailsId}
-                            initial={{ height: 0, opacity: 0 }}
-                            animate={{ height: "auto", opacity: 1 }}
-                            exit={{ height: 0, opacity: 0 }}
-                            transition={{ duration: 0.32, ease: [0.22, 1, 0.36, 1] }}
-                            className="overflow-hidden"
-                          >
-                            <ul className="mt-3 space-y-2 pl-1">
-                              {item.coursework.map((course) => (
-                                <li key={course} className="text-sm text-text-secondary">
-                                  <span className="mr-2 text-cyan-300">-</span>
-                                  {course}
-                                </li>
-                              ))}
-                            </ul>
-                          </motion.div>
-                        ) : null}
-                      </AnimatePresence>
-                    </div>
-                  </motion.div>
-                </article>
-              );
-            })}
-          </motion.div>
-
-          <motion.div variants={itemMotion} className="space-y-5 lg:col-span-5">
-            <h3 className="text-xs uppercase tracking-[0.16em] text-muted-text">Certifications</h3>
-            {certifications.map((item, index) => (
-              <motion.article
-                key={`${item.title}-${index}`}
-                whileHover={{ y: -3 }}
-                transition={{ duration: 0.25, ease: "easeInOut" }}
-                className="rounded-2xl border border-border-subtle bg-card-background p-5 backdrop-blur"
-              >
-                <div className="flex items-start justify-between gap-4">
-                  <h4 className="text-base font-semibold text-text-primary sm:text-lg">{item.title}</h4>
-                  <span className="rounded-full border border-border-subtle bg-background-secondary/60 px-3 py-1 text-[11px] uppercase tracking-[0.14em] text-text-secondary">
+                  <span className="rounded-full border border-[#0F172A]/10 bg-[#e7e5e0]/75 px-3 py-1 text-xs font-medium text-[#475569]">
                     {item.year}
                   </span>
                 </div>
-                <p className="mt-1 text-sm text-cyan-200/90">{item.issuer}</p>
-                <p className="mt-3 text-sm text-text-secondary">{item.focus}</p>
 
-                <div className="mt-4 flex flex-wrap items-center gap-2.5">
-                  <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-300/20 bg-emerald-300/10 px-2.5 py-1 text-[11px] uppercase tracking-[0.14em] text-emerald-100">
-                    <BadgeCheck className="h-3.5 w-3.5" />
-                    {item.verified ? "Credential Verified" : "Verification Pending"}
-                  </span>
-                  {item.link ? (
-                    <a
-                      href={item.link}
-                      target="_blank"
-                      rel="noreferrer"
-                      aria-label={`Verify ${item.title} credential`}
-                      className="inline-flex items-center gap-1.5 rounded-full border border-border-subtle px-3 py-1 text-[11px] uppercase tracking-[0.14em] text-text-primary transition-colors duration-300 hover:border-cyan-300/50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-cyan-300/80"
-                    >
-                      Verify credential
-                      <ExternalLink className="h-3 w-3" />
-                    </a>
-                  ) : null}
-                </div>
-              </motion.article>
-            ))}
-          </motion.div>
+                <p className="mt-3 text-sm leading-relaxed text-[#64748B]">
+                  {item.detail}
+                </p>
+              </div>
+            );
+          })}
         </div>
 
-        <motion.div variants={itemMotion} className="mt-10 rounded-2xl border border-border-subtle bg-card-background p-5 sm:p-6">
-          <p className="text-xs uppercase tracking-[0.16em] text-muted-text">Currently Exploring</p>
-          <div className="mt-4 flex flex-wrap gap-2.5">
+        <div className="mt-6 grid gap-4 md:grid-cols-2">
+          {certificationItems.map((cert) => (
+            <article
+              key={`${cert.title}-${cert.issuer}`}
+              className="bento-card flex flex-col justify-between rounded-2xl border border-[#0F172A]/12 bg-[#f2f1ef] p-5 shadow-xs sm:p-6"
+            >
+              <div>
+                <div className="flex items-start justify-between gap-3">
+                  <h3 className="text-base font-semibold text-[#0F172A]">
+                    {cert.title}
+                  </h3>
+                  <span className="shrink-0 rounded-full border border-[#0F172A]/10 bg-[#e7e5e0]/75 px-2.5 py-0.5 text-[11px] font-medium text-[#475569]">
+                    {cert.year}
+                  </span>
+                </div>
+                <p className="mt-1 text-xs font-medium text-[#64748B]">
+                  {cert.issuer}
+                </p>
+                <p className="mt-3 text-sm leading-relaxed text-[#475569]">
+                  {cert.focus}
+                </p>
+              </div>
+
+              <div className="mt-4">
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0F172A]/10 bg-[#e7e5e0]/75 px-2.5 py-0.5 text-[11px] font-medium text-[#475569]">
+                  <BadgeCheck className="h-3.5 w-3.5 text-[#0F172A]" />
+                  <span>{cert.verified ? "Verified" : "Pending"}</span>
+                </span>
+              </div>
+            </article>
+          ))}
+        </div>
+
+        <div className="bento-card mt-6 rounded-2xl border border-[#0F172A]/12 bg-[#f2f1ef] p-5 shadow-xs sm:p-6">
+          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#64748B]">
+            Currently Exploring
+          </p>
+          <div className="mt-3 flex flex-wrap gap-2">
             {currentlyExploring.map((topic) => (
               <span
                 key={topic}
-                className="rounded-full border border-cyan-300/25 bg-cyan-300/10 px-3.5 py-1.5 text-xs font-medium text-cyan-100 shadow-[0_0_24px_rgba(34,211,238,0.12)]"
+                className="rounded-lg border border-[#0F172A]/10 bg-[#e7e5e0]/75 px-3 py-1.5 text-xs font-medium text-[#0F172A]"
               >
                 {topic}
               </span>
             ))}
           </div>
-        </motion.div>
-      </motion.div>
+        </div>
+      </div>
     </section>
   );
 }
