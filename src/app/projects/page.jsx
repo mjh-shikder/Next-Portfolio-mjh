@@ -191,7 +191,32 @@ export default function ProjectsPage() {
                         </a>
                       ) : null}
 
-                      {project.githubLink ? (
+                      {project.frontend?.repoUrl || project.backend?.repoUrl ? (
+                        <>
+                          {project.frontend?.repoUrl ? (
+                            <a
+                              href={project.frontend.repoUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1 text-[#475569] hover:text-[#0F172A]"
+                            >
+                              <span>Frontend</span>
+                              <ArrowUpRight className="h-3.5 w-3.5" />
+                            </a>
+                          ) : null}
+                          {project.backend?.repoUrl ? (
+                            <a
+                              href={project.backend.repoUrl}
+                              target="_blank"
+                              rel="noreferrer"
+                              className="inline-flex items-center gap-1 text-[#475569] hover:text-[#0F172A]"
+                            >
+                              <span>Backend</span>
+                              <ArrowUpRight className="h-3.5 w-3.5" />
+                            </a>
+                          ) : null}
+                        </>
+                      ) : project.githubLink ? (
                         <a
                           href={project.githubLink}
                           target="_blank"

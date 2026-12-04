@@ -6,15 +6,32 @@ import {
   getFeaturedProjects,
   getAllProjectTags,
   getProjectById,
+  getProjectImages,
 } from "../src/data/projects.js";
 
-test("projects catalog starts empty with legacy entries removed", () => {
+test("projects catalog puts UniManage first with frontend and backend repos", () => {
   assert.ok(Array.isArray(projects));
-  assert.equal(projects.length, 0);
+  assert.ok(projects.length >= 1);
+  assert.equal(projects[0].id, "unimanage");
+  assert.equal(projects[0].featured, true);
+  assert.ok(projects[0].shortDesc);
+  assert.ok(Array.isArray(projects[0].tech) && projects[0].tech.length > 0);
+  assert.deepEqual(
+    projects[0].images,
+    Array.from({ length: 9 }, (_, i) => `/images/unimanage-${i + 1}.png`)
+  );
+  assert.equal(
+    projects[0].frontend?.repoUrl,
+    "https://github.com/mjh-shikder/A07-Level-2-University-Management-Frontend"
+  );
+  assert.equal(
+    projects[0].backend?.repoUrl,
+    "https://github.com/mjh-shikder/A06-Level-2-University-Management-Backend"
+  );
 });
 
 test("getFeaturedProjects handles empty list and custom project arrays safely", () => {
-  assert.deepEqual(getFeaturedProjects(), []);
+  assert.deepEqual(getFeaturedProjects(3, []), []);
 
   const sample = [
     { id: "a", title: "Alpha", featured: false, tech: ["React"] },
@@ -37,7 +54,7 @@ test("getFeaturedProjects handles empty list and custom project arrays safely", 
 });
 
 test("getAllProjectTags deduplicates tags and ignores missing tech arrays", () => {
-  assert.deepEqual(getAllProjectTags(), ["All"]);
+  assert.deepEqual(getAllProjectTags([]), ["All"]);
 
   const sample = [
     { id: "1", tech: ["React", "Next.js"] },
@@ -53,10 +70,25 @@ test("getAllProjectTags deduplicates tags and ignores missing tech arrays", () =
 });
 
 test("getProjectById returns null when not found and matches stringified ids", () => {
-  assert.equal(getProjectById("1"), null);
+  assert.equal(getProjectById("missing"), null);
   assert.equal(getProjectById(undefined), null);
 
   const sample = [{ id: "proj-1", title: "Sample" }];
   assert.equal(getProjectById("proj-1", sample)?.title, "Sample");
   assert.equal(getProjectById("missing", sample), null);
+});
+
+test("getProjectImages merges images array and primary image cleanly", () => {
+  assert.deepEqual(getProjectImages(null), []);
+  assert.deepEqual(getProjectImages({}), []);
+  assert.deepEqual(getProjectImages({ image: "/images/a.png" }), [
+    "/images/a.png",
+  ]);
+  assert.deepEqual(
+    getProjectImages({
+      image: "/images/a.png",
+      images: ["/images/a.png", "/images/b.png", "  "],
+    }),
+    ["/images/a.png", "/images/b.png"]
+  );
 });
