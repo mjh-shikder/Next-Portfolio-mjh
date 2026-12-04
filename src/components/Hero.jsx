@@ -14,8 +14,8 @@ export default function Hero({ hasResume = false }) {
       <div className="mx-auto max-w-300 px-5 sm:px-8">
         <div className="grid items-center gap-12 lg:grid-cols-12">
           <div className="lg:col-span-7">
-            <span className="inline-flex items-center gap-2 rounded-full border border-emerald-200 bg-emerald-50 px-3.5 py-1 text-xs font-medium text-emerald-700">
-              <span className="h-1.5 w-1.5 rounded-full bg-emerald-500" />
+            <span className="inline-flex items-center gap-2 rounded-full border border-[#0F172A]/12 bg-[#f2f1ef] px-3.5 py-1 text-xs font-medium text-[#475569] shadow-2xs">
+              <span className="h-1.5 w-1.5 rounded-full bg-[#475569]" />
               {profile.availability}
             </span>
 

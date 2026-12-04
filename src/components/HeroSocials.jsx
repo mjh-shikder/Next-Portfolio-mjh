@@ -46,16 +46,16 @@ function WhatsAppIcon() {
 }
 
 const socialItems = [
+  { name: "WhatsApp", handle: "@mjhShikder", icon: WhatsAppIcon },
+  { name: "Telegram", href: "https://t.me/mjh_shikder", icon: TelegramIcon },
+  { name: "Discord", handle: "@mjh.shikder", icon: DiscordIcon },
+  { name: "Fiverr", href: "https://www.fiverr.com/mjh_shikder", icon: FiverrIcon },
   { name: "GitHub", href: "https://github.com/mjh-shikder", icon: Github },
   { name: "LinkedIn", href: "https://www.linkedin.com/in/mjh-shikder/", icon: Linkedin },
-  { name: "Email", href: `mailto:${profile.email}`, icon: Mail },
-  { name: "X", href: "https://x.com/mjh_shikder", icon: XIcon },
+  // { name: "Email", href: `mailto:${profile.email}`, icon: Mail },
+  // { name: "X", href: "https://x.com/mjh_shikder", icon: XIcon },
   { name: "Facebook", href: "https://www.facebook.com/mjhshikder/", icon: Facebook },
   { name: "Instagram", href: "https://www.instagram.com/mjh_shikder/", icon: Instagram },
-  { name: "Fiverr", href: "https://www.fiverr.com/mjh_shikder", icon: FiverrIcon },
-  { name: "Discord", handle: "@mjh.shikder", icon: DiscordIcon },
-  { name: "Telegram", href: "https://t.me/mjh_shikder", icon: TelegramIcon },
-  { name: "WhatsApp", handle: "@mjhShikder", icon: WhatsAppIcon },
 ];
 
 const buttonClass =
@@ -116,7 +116,7 @@ export default function HeroSocials() {
         <p
           role="status"
           aria-live="polite"
-          className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg border border-emerald-200 bg-emerald-50 px-2.5 py-1 text-xs font-medium text-emerald-700"
+          className="mt-2.5 inline-flex items-center gap-1.5 rounded-lg border border-[#0F172A]/12 bg-[#f2f1ef] px-2.5 py-1 text-xs font-medium text-[#475569] shadow-2xs"
         >
           <Check className="h-3.5 w-3.5" />
           <span>{copiedNotice}</span>

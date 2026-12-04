@@ -1,5 +1,5 @@
 import { Box, Calendar, Code2, MapPin, ShieldCheck } from "lucide-react";
-import { deliveryStats, experienceItems } from "@/data/profile";
+import { experienceItems } from "@/data/profile";
 
 const iconMap = {
   "web-dev": Code2,
@@ -94,22 +94,6 @@ export default function ExperienceJourney() {
               </article>
             );
           })}
-        </div>
-
-        <div className="mt-5 grid gap-4 sm:grid-cols-3">
-          {deliveryStats.map((stat) => (
-            <div
-              key={stat.label}
-              className="bento-card rounded-2xl border border-[#0F172A]/12 bg-[#f2f1ef] px-5 py-4 shadow-xs"
-            >
-              <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#64748B]">
-                {stat.label}
-              </p>
-              <p className="mt-1 text-lg font-semibold text-[#0F172A]">
-                {stat.value}
-              </p>
-            </div>
-          ))}
         </div>
       </div>
     </section>

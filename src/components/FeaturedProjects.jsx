@@ -94,7 +94,7 @@ export default function FeaturedProjects() {
             </div>
           </div>
         ) : (
-          <div className="space-y-16 sm:space-y-24">
+          <div className="space-y-8 sm:space-y-10">
             {featured.map((project, idx) => {
               const reversed = idx % 2 !== 0;
               const mediaImages = getProjectImages(project);

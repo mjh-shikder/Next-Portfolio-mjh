@@ -1,7 +1,4 @@
-"use client";
-
-import { useState } from "react";
-import { BadgeCheck, ChevronDown, GraduationCap } from "lucide-react";
+import { BadgeCheck, GraduationCap } from "lucide-react";
 import {
   certificationItems,
   currentlyExploring,
@@ -9,8 +6,6 @@ import {
 } from "@/data/profile";
 
 export default function EducationSection() {
-  const [openIndex, setOpenIndex] = useState(null);
-
   return (
     <section
       id="education"
@@ -31,9 +26,7 @@ export default function EducationSection() {
         </div>
 
         <div className="bento-card overflow-hidden rounded-2xl border border-[#0F172A]/12 bg-[#f2f1ef] shadow-xs divide-y divide-[#0F172A]/10">
-          {educationItems.map((item, index) => {
-            const isOpen = openIndex === index;
-            const panelId = `coursework-panel-${index}`;
+          {educationItems.map((item) => {
             return (
               <div key={`${item.degree}-${item.year}`} className="p-6 sm:p-7">
                 <div className="flex flex-wrap items-start justify-between gap-4">
@@ -64,39 +57,6 @@ export default function EducationSection() {
                 <p className="mt-3 text-sm leading-relaxed text-[#64748B]">
                   {item.detail}
                 </p>
-
-                <div className="mt-3.5">
-                  <button
-                    type="button"
-                    aria-expanded={isOpen}
-                    aria-controls={panelId}
-                    onClick={() => setOpenIndex(isOpen ? null : index)}
-                    className="inline-flex items-center gap-1.5 text-xs font-medium text-[#2563EB] hover:underline"
-                  >
-                    <span>Key coursework</span>
-                    <ChevronDown
-                      className={`h-3.5 w-3.5 transition-transform duration-150 ${
-                        isOpen ? "rotate-180" : ""
-                      }`}
-                    />
-                  </button>
-
-                  {isOpen ? (
-                    <div
-                      id={panelId}
-                      className="mt-3 flex flex-wrap gap-2"
-                    >
-                      {item.coursework.map((course) => (
-                        <span
-                          key={course}
-                          className="rounded-lg border border-[#0F172A]/10 bg-[#e7e5e0]/75 px-2.5 py-1 text-xs font-medium text-[#475569]"
-                        >
-                          {course}
-                        </span>
-                      ))}
-                    </div>
-                  ) : null}
-                </div>
               </div>
             );
           })}
@@ -126,8 +86,8 @@ export default function EducationSection() {
               </div>
 
               <div className="mt-4">
-                <span className="inline-flex items-center gap-1.5 rounded-full border border-emerald-200 bg-emerald-50 px-2.5 py-0.5 text-[11px] font-medium text-emerald-700">
-                  <BadgeCheck className="h-3.5 w-3.5" />
+                <span className="inline-flex items-center gap-1.5 rounded-full border border-[#0F172A]/10 bg-[#e7e5e0]/75 px-2.5 py-0.5 text-[11px] font-medium text-[#475569]">
+                  <BadgeCheck className="h-3.5 w-3.5 text-[#0F172A]" />
                   <span>{cert.verified ? "Verified" : "Pending"}</span>
                 </span>
               </div>

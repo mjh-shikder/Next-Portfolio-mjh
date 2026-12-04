@@ -84,12 +84,6 @@ export const experienceItems = [
   },
 ];
 
-export const deliveryStats = [
-  { label: "Production Builds", value: "20+ Apps" },
-  { label: "Performance Impact", value: "Up to 40% gain" },
-  { label: "Client Track Record", value: "350+ Deliveries · 4.9★" },
-];
-
 export const skillGroups = [
   {
     title: "Frontend Systems",
@@ -162,9 +156,9 @@ export const educationItems = [
     degree: "BSS, Social Work",
     badge: "BSS",
     institution: "National University Bangladesh · Abu Dharr Ghifari College",
-    year: "Ongoing",
+    year: "Dropped Out",
     detail:
-      "Pursuing undergraduate social research studies in parallel with production software development.",
+      "Discontinued undergraduate social research studies to focus full-time on software engineering and production development.",
     coursework: [
       "Social Research Methods",
       "Community Development",

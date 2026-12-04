@@ -280,7 +280,7 @@ export default function ContactSection() {
                   <p
                     role="status"
                     aria-live="polite"
-                    className="rounded-xl border border-emerald-200 bg-emerald-50 px-3.5 py-2.5 text-sm text-emerald-700"
+                    className="rounded-xl border border-[#0F172A]/12 bg-[#e7e5e0]/75 px-3.5 py-2.5 text-sm text-[#0F172A]"
                   >
                     Message received. I will get back to you shortly.
                   </p>

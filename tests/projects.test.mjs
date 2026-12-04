@@ -9,9 +9,10 @@ import {
   getProjectImages,
 } from "../src/data/projects.js";
 
-test("projects catalog puts UniManage first with frontend and backend repos", () => {
+test("projects catalog orders UniManage, RentNest, and TypeHere as top 3 featured projects", () => {
   assert.ok(Array.isArray(projects));
-  assert.ok(projects.length >= 1);
+  assert.equal(projects.length, 3);
+
   assert.equal(projects[0].id, "unimanage");
   assert.equal(projects[0].featured, true);
   assert.ok(projects[0].shortDesc);
@@ -27,6 +28,24 @@ test("projects catalog puts UniManage first with frontend and backend repos", ()
   assert.equal(
     projects[0].backend?.repoUrl,
     "https://github.com/mjh-shikder/A06-Level-2-University-Management-Backend"
+  );
+
+  assert.equal(projects[1].id, "rentnest");
+  assert.equal(projects[1].featured, true);
+  assert.equal(
+    projects[1].frontend?.repoUrl,
+    "https://github.com/mjh-shikder/A05-Level-2-RentNest_Frontend"
+  );
+  assert.equal(
+    projects[1].backend?.repoUrl,
+    "https://github.com/mjh-shikder/A04-Level-2-Rent_Nest_Backend"
+  );
+
+  assert.equal(projects[2].id, "typehere");
+  assert.equal(projects[2].featured, true);
+  assert.equal(
+    projects[2].githubLink,
+    "https://github.com/mjh-shikder/TypeHere"
   );
 });
 

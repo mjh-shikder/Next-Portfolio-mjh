@@ -55,16 +55,32 @@ export default function ProjectsPage() {
           <span>Back to Portfolio</span>
         </Link>
 
-        <div className="mt-6 mb-10">
-          <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#64748B]">
-            Archive
-          </p>
-          <h1 className="mt-2 text-3xl font-bold tracking-[-0.03em] text-[#0F172A] sm:text-4xl">
-            All Projects
-          </h1>
-          <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#64748B] sm:text-base">
-            Production web applications, tools, and case studies built with React, Next.js, and Node.js.
-          </p>
+        <div className="mt-6 mb-10 flex flex-col gap-5 sm:flex-row sm:items-end sm:justify-between">
+          <div>
+            <p className="text-[11px] font-semibold uppercase tracking-[0.12em] text-[#64748B]">
+              Archive
+            </p>
+            <h1 className="mt-2 text-3xl font-bold tracking-[-0.03em] text-[#0F172A] sm:text-4xl">
+              All Projects
+            </h1>
+            <p className="mt-2 max-w-2xl text-sm leading-relaxed text-[#64748B] sm:text-base">
+              Full-stack web applications, tools, and case studies built with React, Next.js, and Node.js.{" "}
+              <strong className="font-semibold text-[#0F172A]">
+                Visit my GitHub profile to explore all current repositories and ongoing builds.
+              </strong>
+            </p>
+          </div>
+
+          <a
+            href={profile.githubUrl}
+            target="_blank"
+            rel="noreferrer"
+            className="inline-flex shrink-0 items-center gap-2 self-start rounded-xl border border-[#0F172A]/12 bg-[#f2f1ef] px-4 py-2.5 text-sm font-medium text-[#0F172A] shadow-2xs transition-colors hover:border-[#0F172A]/25 hover:bg-[#e7e5e0]/70 sm:self-auto"
+          >
+            <Github className="h-4 w-4" />
+            <span>GitHub Profile</span>
+            <ArrowUpRight className="h-3.5 w-3.5 text-[#64748B]" />
+          </a>
         </div>
 
         {projects.length === 0 ? (
